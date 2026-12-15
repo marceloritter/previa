@@ -279,3 +279,6 @@ html{scroll-behavior:smooth}
 .fc .tel:hover .pais,.fc .tel:focus-within .pais,.fc .tel:has(input:not(:placeholder-shown)) .pais{display:flex;margin-left:0;border-right-color:#212121}
 .fc .tel:hover .pv,.fc .tel:focus-within .pv,.fc .tel:hover input,.fc .tel:focus-within input{color:#212121}
 .fc .tel:hover input::placeholder,.fc .tel:focus-within input::placeholder{color:var(--cinza)}
+
+/* celular: vídeo/imagem do topo começa abaixo do header de 76 px (header não fica sobre o vídeo) */
+@media (max-width:760px){.hero{margin-top:76px}}
