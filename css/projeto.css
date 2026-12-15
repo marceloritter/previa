@@ -66,7 +66,8 @@ ul{list-style:none}
 .ft .ft-esq{grid-column:1/7;display:flex;flex-direction:column}
 .ft .ft-txt{margin-top:1.5px;max-width:584px}
 .ft .marca{margin-top:64.4px;width:100%}
-.ft .links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-top:49.7px}
+.ft .links{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:8px 0;margin-top:49.7px}
+.ft .links a+a::before{content:"|";display:inline-block;margin:0 10px;opacity:.6;pointer-events:none}
 .ft a:hover{opacity:.7}
 .ft a:focus-visible,.ft button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
 .fc{scroll-margin-top:90px;grid-column:8/13;margin-left:-10px;display:flex;flex-direction:column}
@@ -154,7 +155,8 @@ ul{list-style:none}
   .fc .tel{height:44px;margin-top:16px;padding:0 14px;border-radius:22px}.fc .pv{font-size:16px}.fc .tlab{display:none}.fc .pais{margin-left:0}.fc .tel input{font-size:16px}
   .fc button{width:96px;height:44px;border-radius:22px;margin-top:20px}
   .ft .marca{order:3;margin-top:48px}
-  .ft .links{order:4;margin-top:32px;justify-content:flex-start}
+  .ft .links{order:4;margin-top:32px;justify-content:flex-start;gap:0 18px}
+  .ft .links a+a::before{display:none}
   .ft .links a{display:inline-block;padding:6px 0}
   .manifesto{padding-top:48px}.manifesto p{grid-column:1/-1;font-size:30px;line-height:30px}
   .lista{grid-template-columns:1fr;row-gap:36px;margin-top:48px}
