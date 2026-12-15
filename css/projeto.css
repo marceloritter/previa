@@ -306,7 +306,7 @@ html{scroll-behavior:smooth}
 :root{--m:max(clamp(20px,5.556%,80px),calc(50% - 880px));--pp:40px;
   --pw:max(460px,calc((100% - 2*var(--m) - 11*var(--g))/12*8 + 7*var(--g)))} /* pílula = 8 colunas (col 3 a 10) */
 @media (max-width:760px){:root{--m:20px;--pp:20px;--pw:calc(100% - 16px)}}
-.hero{max-width:none}
+.hero{max-width:1920px} /* vídeo do topo: largura total até 1920, depois trava centralizado */
 .ficha~.md,.ficha~.par .md{border-radius:0}
 .ficha~.par .md{aspect-ratio:632/885}
 .hd nav{font-size:16px;line-height:17px}
