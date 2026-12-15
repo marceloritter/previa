@@ -25,9 +25,7 @@ function fundo(){ /* pílula sobre o hero ou o rodapé: texto branco; sobre a p�
 }
 /* desktop: pílula desde o topo; celular (≤760): header cheio no topo e vira pílula depois de rolar a altura do header */
 var cel=matchMedia("(max-width:760px)");
-function estado(){var p=!cel.matches||scrollY>76;if(p!==pil){pil=p;hd.classList.toggle("pilula",p)}
-  /* celular: o fundo vira pílula acompanhando o dedo (0 a 76 px de rolagem), sem salto */
-  hd.style.setProperty("--p",cel.matches?Math.min(1,Math.max(0,scrollY/76)).toFixed(3):"1")}
+function estado(){var p=!cel.matches||scrollY>76;if(p!==pil){pil=p;hd.classList.toggle("pilula",p)}}
 hd.style.transition="none";pil=hd.classList.contains("pilula");estado();
 requestAnimationFrame(function(){requestAnimationFrame(function(){hd.style.transition=""})});
 function rolar(){estado();fundo()}
