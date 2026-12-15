@@ -258,4 +258,4 @@ html{scroll-behavior:smooth}
 .bloco .col .servicos{padding-top:0;margin-top:4px!important;font-size:15px;line-height:20px}
 @media (max-width:900px){.bloco .col{grid-column:1/-1!important}}
 @media (max-width:760px){.servicos{display:block}.servicos li+li::before{content:none}.servicos li+li{margin-top:4px}}
-@media (max-width:900px){.bloco{row-gap:32px}}
+@media (max-width:900px){.bloco{display:block}.bloco .col+.col{margin-top:32px}}
