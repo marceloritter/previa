@@ -20,7 +20,7 @@ ul{list-style:none}
   background:var(--escuro);color:#fff;
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
   display:flex;align-items:center;justify-content:space-between;padding:0 var(--m);
-  transition:width .55s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1),border-radius .55s cubic-bezier(.2,.8,.2,1),padding .55s cubic-bezier(.2,.8,.2,1),background-color .45s,color .3s,box-shadow .45s}
+  transition:width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1),border-radius .55s cubic-bezier(.2,.8,.2,1),padding .55s cubic-bezier(.2,.8,.2,1),background-color .45s,color .3s,box-shadow .45s}
 .hd .marca{width:79px}
 .hd nav{display:flex;gap:50px;line-height:14.4px}
 .hd nav a{font-weight:300;transition:opacity .2s}
@@ -134,7 +134,8 @@ ul{list-style:none}
 @media (max-width:760px){
   :root{--m:20px;--g:10px;--r:14px;--sp:36px;--pw:calc(100% - 16px)}
   .hd nav{gap:22px}
-  .hd.pilula{padding:0 20px}
+  .hd{height:76px}
+  .hd.pilula{padding:0 20px;height:60px} /* topo 8 + 60/2 = 38 = 76/2: marca e links ficam na mesma altura, só mudam na horizontal */
   .ficha{grid-template-columns:1fr;row-gap:32px;padding-top:36px}
   .ficha .esq,.ficha .dir{grid-column:1}
   .servicos{margin-top:20px}
