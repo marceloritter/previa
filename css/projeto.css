@@ -78,6 +78,11 @@ ul{list-style:none}
 .fc input::placeholder,.fc textarea::placeholder{color:var(--cinza);opacity:1}
 .fc input:focus,.fc textarea:focus{border-color:#fff}
 .fc input:user-invalid,.fc textarea:user-invalid{border-color:#ff8a65}
+.fc .tel{display:flex;align-items:center;margin-top:12px;height:36px;border:.5px solid var(--cinza);border-radius:18px;padding:0 10px;transition:border-color .2s}
+.fc .tel:focus-within{border-color:#fff}.fc .tel:has(input:user-invalid){border-color:#ff8a65}
+.fc .ddi{display:flex;align-items:center;gap:6px;padding-right:8px;margin-right:8px;border-right:.5px solid var(--cinza);color:#fff;font-size:12px;line-height:16px;white-space:nowrap}
+.fc .bandeira{display:block;border-radius:2px}
+.fc .tel input{flex:1;min-width:0;margin:0!important;border:0;height:100%;padding:0;border-radius:0}
 .fc .hp{display:none}
 .fc button{align-self:center;margin-top:12.1px;width:96px;height:36px;border:0;border-radius:18px;background:#FF6400;color:#212121;font:700 12px/16px Inter,system-ui,sans-serif;cursor:pointer;transition:opacity .2s}
 .fc button:hover{opacity:.85}.fc button:disabled{opacity:.5;cursor:wait}
@@ -141,6 +146,7 @@ ul{list-style:none}
   .fc input,.fc textarea{font-size:16px;height:44px;padding:10px 14px;border-radius:22px}
   .fc textarea{height:132px;border-radius:16px}
   .fc input,.fc input:first-of-type{margin-top:16px}.fc textarea{margin-top:16px}
+  .fc .tel{height:44px;margin-top:16px;padding:0 14px;border-radius:22px}.fc .ddi{font-size:16px}.fc .tel input{font-size:16px}
   .fc button{width:96px;height:44px;border-radius:22px;margin-top:20px}
   .ft .marca{order:3;margin-top:48px}
   .ft .links{order:4;margin-top:32px;justify-content:flex-start}
