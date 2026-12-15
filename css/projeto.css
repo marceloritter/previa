@@ -61,7 +61,7 @@ ul{list-style:none}
 
 /* rodapé */
 /* rodapé — Projetos.ai (15/12): texto + logo à esquerda (col 1–6), formulário à direita (col 8–12), links na base */
-.ft{background:var(--escuro);color:#fff;padding:65px var(--m) 28px}
+.ft{background:var(--escuro);color:#fff;padding:65px var(--m) 21.9px}
 .ft .ft-g{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g)}
 .ft .ft-esq{grid-column:1/7;display:flex;flex-direction:column}
 .ft .ft-txt{margin-top:1.5px;max-width:584px}
@@ -72,14 +72,14 @@ ul{list-style:none}
 .fc{scroll-margin-top:90px;grid-column:8/13;margin-left:-10px;display:flex;flex-direction:column}
 .fc h2{font:700 16px/16px Inter,system-ui,sans-serif;padding-left:10px}
 .fc .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.fc input,.fc textarea{display:block;width:100%;font:400 12px/16px Inter,system-ui,sans-serif;color:#fff;background:transparent;border:.5px solid var(--cinza);border-radius:12px;padding:3.9px 10px;height:23.8px;outline:none;transition:border-color .2s}
-.fc input{margin-top:24.2px}.fc input:first-of-type{margin-top:29.5px}
-.fc textarea{margin-top:24.2px;height:102.9px;padding-top:4px;resize:none}
+.fc input,.fc textarea{display:block;width:100%;font:400 12px/16px Inter,system-ui,sans-serif;color:#fff;background:transparent;border:.5px solid var(--cinza);border-radius:18px;padding:0 10px;height:36px;outline:none;transition:border-color .2s}
+.fc input{margin-top:12px}.fc input:first-of-type{margin-top:23.5px}
+.fc textarea{margin-top:12.1px;height:114.9px;padding-top:10px;border-radius:18px;resize:none}
 .fc input::placeholder,.fc textarea::placeholder{color:var(--cinza);opacity:1}
 .fc input:focus,.fc textarea:focus{border-color:#fff}
 .fc input:user-invalid,.fc textarea:user-invalid{border-color:#ff8a65}
 .fc .hp{display:none}
-.fc button{align-self:center;margin-top:24.2px;width:84px;height:23.8px;border:0;border-radius:12px;background:#FF6400;color:#fff;font:400 12px/16px Inter,system-ui,sans-serif;cursor:pointer;transition:opacity .2s}
+.fc button{align-self:center;margin-top:12.1px;width:96px;height:36px;border:0;border-radius:18px;background:#FF6400;color:#212121;font:700 12px/16px Inter,system-ui,sans-serif;cursor:pointer;transition:opacity .2s}
 .fc button:hover{opacity:.85}.fc button:disabled{opacity:.5;cursor:wait}
 .fc .status{min-height:16px;margin-top:8px;text-align:center;color:var(--cinza)}
 .fc .status.ok{color:#fff}.fc .status.erro{color:#ff8a65}
