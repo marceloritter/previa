@@ -260,3 +260,13 @@ html{scroll-behavior:smooth}
 @media (max-width:760px){.servicos{display:block}.servicos li+li::before{content:none}.servicos li+li{margin-top:4px}}
 @media (max-width:900px){.bloco{display:block}.bloco .col+.col{margin-top:32px}}
 @media (max-width:760px){.ficha{row-gap:calc(var(--esp) - 5px)}}
+/* campos preenchidos (ou em digitação): fundo branco e texto #212121, inclusive o campo inteiro do telefone e o autopreenchimento */
+.fc input,.fc textarea,.fc .tel,.fc .pv,.fc .tlab{transition:background-color .2s,color .2s,border-color .2s}
+.fc input:not(.hp):not(:placeholder-shown),.fc textarea:not(:placeholder-shown),.fc .tel:has(input:not(:placeholder-shown)){background:#fff;color:#212121;border-color:#fff}
+.fc .tel:has(input:autofill){background:#fff;color:#212121;border-color:#fff}
+.fc .tel input{background:transparent!important}
+.fc .tel:has(input:not(:placeholder-shown)) .pv,.fc .tel:has(input:not(:placeholder-shown)) .tlab,.fc .tel:has(input:not(:placeholder-shown)) input{color:#212121}
+.fc .tel:has(input:autofill) .pv,.fc .tel:has(input:autofill) .tlab{color:#212121}
+.fc .tel:has(input:not(:placeholder-shown)) .pais{border-right-color:#212121}
+.fc input:-webkit-autofill,.fc input:-webkit-autofill:hover,.fc input:-webkit-autofill:focus{-webkit-text-fill-color:#212121;-webkit-box-shadow:0 0 0 1000px #fff inset;caret-color:#212121;transition:background-color 9999s}
+.fc .tel input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #fff inset}
