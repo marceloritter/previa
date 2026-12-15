@@ -282,3 +282,13 @@ html{scroll-behavior:smooth}
 
 /* celular: vídeo/imagem do topo começa abaixo do header de 76 px (header não fica sobre o vídeo) */
 @media (max-width:760px){.hero{margin-top:76px}}
+
+/* celular: header e pílula com marca e links no MESMO lugar (padding 28 = 8 + 20). Só o fundo muda: barra cheia de 76 → pílula (8 px de folga em volta), com transição suave */
+@media (max-width:760px){
+  .hd,.hd.pilula,.hd.pilula.claro{top:0;width:100%;height:76px;padding:0 28px;border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:color .3s}
+  .hd::before{content:"";position:absolute;z-index:-1;top:0;right:0;bottom:0;left:0;border-radius:0;background:var(--escuro);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+    transition:top .5s cubic-bezier(.2,.8,.2,1),right .5s cubic-bezier(.2,.8,.2,1),bottom .5s cubic-bezier(.2,.8,.2,1),left .5s cubic-bezier(.2,.8,.2,1),border-radius .5s cubic-bezier(.2,.8,.2,1),background-color .5s}
+  .hd.pilula::before{top:8px;right:8px;bottom:8px;left:8px;border-radius:30px;background:rgba(33,33,33,.5)}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.hd::before{transition:none}}
