@@ -203,7 +203,7 @@ html{scroll-behavior:smooth}
 .fc{margin-left:0}
 .fc h2{font-size:17px;line-height:20px;padding-left:0}
 .fc input,.fc textarea{font-size:15px;line-height:20px;padding:0 12px}
-.fc .tel{padding:0 12px;margin-top:24px}
+.fc .tel{padding:0 12px;margin-top:24px;font-size:15px;line-height:20px}
 .fc input{margin-top:24px}.fc input:first-of-type{margin-top:32px}
 .fc textarea{margin-top:24px;height:72px;padding-top:8px}
 .fc button{margin-top:25px;font-size:15px}
