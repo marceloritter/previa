@@ -30,7 +30,7 @@ addEventListener("scroll",rolar,{passive:true});addEventListener("resize",rolar)
 rolar();
 /* formulário do rodapé: envia pelo Web3Forms para o e-mail cadastrado na chave (sem servidor próprio).
    Sem chave, ou se o serviço falhar/demorar, abre o e-mail da pessoa com a mensagem pronta para DESTINO. */
-var DESTINO="ritterdesigner@gmail.com", CHAVE_WEB3FORMS="";
+var DESTINO="ritterdesigner@gmail.com", CHAVE_WEB3FORMS="d4085b23-c21e-415b-8d48-0167d169ff85";
 function porEmail(d){location.href="mailto:"+DESTINO+"?subject="+encodeURIComponent("Contato pelo site rttr — "+d.get("nome"))+"&body="+encodeURIComponent(d.get("assunto")+"\n\n"+d.get("nome")+"\nWhatsApp: "+d.get("whatsapp")+"\nE-mail: "+d.get("email"))}
 document.querySelectorAll(".fc").forEach(function(fm){
   var st=fm.querySelector(".status"),bt=fm.querySelector("button");
