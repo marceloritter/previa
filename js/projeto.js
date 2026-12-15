@@ -31,8 +31,22 @@ function rolar(){
 addEventListener("scroll",rolar,{passive:true});addEventListener("resize",rolar);
 
 rolar();
-/* formulário de contato: abre o e-mail com a mensagem pronta */
-var fm=document.querySelector(".form");
-if(fm)fm.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(fm);
-  location.href="mailto:marcelo@rttr.com.br?subject="+encodeURIComponent("Contato pelo site — "+(d.get("nome")||""))+"&body="+encodeURIComponent((d.get("mensagem")||"")+"\n\n"+(d.get("nome")||"")+" · "+(d.get("email")||""));});
+/* formulário do rodapé: envia por FormSubmit para o e-mail abaixo (sem servidor próprio) */
+var DESTINO="ritterdesigner@gmail.com";
+document.querySelectorAll(".fc").forEach(function(fm){
+  var st=fm.querySelector(".status"),bt=fm.querySelector("button");
+  fm.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!fm.checkValidity()){var inv=fm.querySelector(":invalid");st.className="status erro";st.textContent="Preencha todos os campos obrigatórios"+(inv&&inv.type==="email"?" com um e-mail válido.":".");if(inv)inv.focus();return}
+    var d=new FormData(fm);if(d.get("_honey"))return;
+    var dados={"Nome":d.get("nome"),"WhatsApp":d.get("whatsapp"),"E-mail":d.get("email"),"Assunto":d.get("assunto"),
+      "Página":location.pathname,_subject:"Contato pelo site rttr — "+d.get("nome"),_replyto:d.get("email"),_template:"table",_captcha:"false"};
+    bt.disabled=true;st.className="status";st.textContent="Enviando…";
+    fetch("https://formsubmit.co/ajax/"+DESTINO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(dados)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=="true")throw new Error(j.message||r.status)})})
+      .then(function(){fm.reset();st.className="status ok";st.textContent="Mensagem enviada. Obrigado! Respondemos em breve."})
+      .catch(function(){st.className="status erro";st.innerHTML='Não foi possível enviar agora. Escreva para <a href="mailto:'+DESTINO+'">'+DESTINO+'</a>.'})
+      .then(function(){bt.disabled=false});
+  });
+});
 })();

@@ -60,11 +60,29 @@ ul{list-style:none}
 .proximo a:hover{opacity:.6}
 
 /* rodapé */
-.ft{background:var(--escuro);color:#fff;padding:50px var(--m) 47px;font-weight:300}
-.ft .cols{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);height:64px}
-.ft .c1{grid-column:1/7}.ft .c2{grid-column:7/10}.ft .c3{grid-column:10/13}
+/* rodapé — Projetos.ai (15/12): texto + logo à esquerda (col 1–6), formulário à direita (col 8–12), links na base */
+.ft{background:var(--escuro);color:#fff;padding:65px var(--m) 28px}
+.ft .ft-g{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g)}
+.ft .ft-esq{grid-column:1/7;display:flex;flex-direction:column}
+.ft .ft-txt{margin-top:1.5px;max-width:584px}
+.ft .marca{margin-top:64.4px;width:100%}
+.ft .links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-top:49.7px}
 .ft a:hover{opacity:.7}
-.ft .marca{margin-top:127px;width:calc((100% - 11*var(--g))/12*6 + 5*var(--g))}
+.ft a:focus-visible,.ft button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+.fc{scroll-margin-top:90px;grid-column:8/13;margin-left:-10px;display:flex;flex-direction:column}
+.fc h2{font:700 16px/16px Inter,system-ui,sans-serif;padding-left:10px}
+.fc .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fc input,.fc textarea{display:block;width:100%;font:400 12px/16px Inter,system-ui,sans-serif;color:#fff;background:transparent;border:.5px solid var(--cinza);border-radius:12px;padding:3.9px 10px;height:23.8px;outline:none;transition:border-color .2s}
+.fc input{margin-top:24.2px}.fc input:first-of-type{margin-top:29.5px}
+.fc textarea{margin-top:24.2px;height:102.9px;padding-top:4px;resize:none}
+.fc input::placeholder,.fc textarea::placeholder{color:var(--cinza);opacity:1}
+.fc input:focus,.fc textarea:focus{border-color:#fff}
+.fc input:user-invalid,.fc textarea:user-invalid{border-color:#ff8a65}
+.fc .hp{display:none}
+.fc button{align-self:center;margin-top:24.2px;width:84px;height:23.8px;border:0;border-radius:12px;background:#FF6400;color:#fff;font:400 12px/16px Inter,system-ui,sans-serif;cursor:pointer;transition:opacity .2s}
+.fc button:hover{opacity:.85}.fc button:disabled{opacity:.5;cursor:wait}
+.fc .status{min-height:16px;margin-top:8px;text-align:center;color:var(--cinza)}
+.fc .status.ok{color:#fff}.fc .status.erro{color:#ff8a65}
 
 /* home */
 .manifesto{padding:96px 0 0}
@@ -114,10 +132,19 @@ ul{list-style:none}
   .txt p{grid-column:1/-1}
   .par{grid-template-columns:1fr;row-gap:var(--g)}
   .proximo{padding:36px 0}
-  .ft{padding:40px var(--m) 32px}
-  .ft .cols{grid-template-columns:1fr 1fr;row-gap:24px;height:auto}
-  .ft .c1{grid-column:1/-1}.ft .c2{grid-column:1}.ft .c3{grid-column:2}
-  .ft .marca{margin-top:40px;width:100%}
+  .ft{padding:48px var(--m) 32px}
+  .ft .ft-g{display:flex;flex-direction:column}
+  .ft .ft-esq{display:contents}
+  .ft .ft-txt{order:1}
+  .fc{order:2;margin:40px 0 0}
+  .fc h2{padding-left:0}
+  .fc input,.fc textarea{font-size:16px;height:44px;padding:10px 14px;border-radius:22px}
+  .fc textarea{height:132px;border-radius:16px}
+  .fc input,.fc input:first-of-type{margin-top:16px}.fc textarea{margin-top:16px}
+  .fc button{width:100%;height:44px;border-radius:22px;font-size:14px;margin-top:20px}
+  .ft .marca{order:3;margin-top:48px}
+  .ft .links{order:4;margin-top:32px;justify-content:flex-start}
+  .ft .links a{display:inline-block;padding:6px 0}
   .manifesto{padding-top:48px}.manifesto p{grid-column:1/-1;font-size:30px;line-height:30px}
   .lista{grid-template-columns:1fr;row-gap:36px;margin-top:48px}
   .card .md,.card.largo .md{aspect-ratio:4/3}
