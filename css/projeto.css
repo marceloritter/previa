@@ -164,7 +164,6 @@ ul{list-style:none}
   .col{grid-column:span 6}.form{grid-column:1/-1}
   .mapa{overflow-x:auto;margin:40px 0 64px}.mapa svg{min-width:760px}
 }
-@media (prefers-reduced-motion:reduce){.hd{transition:none}}
 
 /* páginas legais */
 .legal{max-width:784px;margin-top:64px;padding-bottom:96px}
@@ -295,5 +294,6 @@ html{scroll-behavior:smooth}
   .hd.pilula::before{opacity:0}
   .hd.pilula::after{opacity:1;transform:none}
 }
-@media (max-width:760px) and (prefers-reduced-motion:reduce){.hd::before,.hd::after{transition:none}}
+/* com "Reduzir movimento" ligado no aparelho: mantém só o esmaecimento suave (sem escala), em vez de corte seco */
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.hd::after{transform:none}}
 .hd.sem::before,.hd.sem::after{transition:none} /* ao abrir a página não anima */
