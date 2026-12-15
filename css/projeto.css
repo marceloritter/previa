@@ -9,13 +9,13 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font:400 12px/16px Inter,system-ui,sans-serif;color:var(--tx);background:#fff;padding-top:60px;-webkit-font-smoothing:antialiased}
+body{font:400 12px/16px Inter,system-ui,sans-serif;color:var(--tx);background:#fff;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 ul{list-style:none}
 .marca{display:block;color:inherit}
 .marca svg{display:block;width:100%;height:auto}
 
-/* header → pílula */
+/* header: pílula fixa desde o topo em todas as páginas */
 .hd{position:fixed;z-index:50;top:0;left:50%;transform:translateX(-50%);width:100%;height:60px;border-radius:0;
   background:var(--escuro);color:#fff;
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
@@ -97,7 +97,7 @@ ul{list-style:none}
 .home-fim{height:96px}
 
 /* páginas internas (contato, mapa, sobre) */
-.topo{padding-top:120px}
+.topo{padding-top:180px}
 .topo .titulo{margin-top:12px}
 .bloco{padding:72px 0 120px}
 .col{grid-column:span 3}
@@ -148,7 +148,7 @@ ul{list-style:none}
   .manifesto{padding-top:48px}.manifesto p{grid-column:1/-1;font-size:30px;line-height:30px}
   .lista{grid-template-columns:1fr;row-gap:36px;margin-top:48px}
   .card .md,.card.largo .md{aspect-ratio:4/3}
-  .topo{padding-top:56px}.bloco{padding:40px 0 64px;row-gap:32px}
+  .topo{padding-top:116px}.bloco{padding:40px 0 64px;row-gap:32px}
   .col{grid-column:span 6}.form{grid-column:1/-1}
   .mapa{overflow-x:auto;margin:40px 0 64px}.mapa svg{min-width:760px}
 }

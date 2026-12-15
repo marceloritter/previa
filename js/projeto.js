@@ -1,4 +1,4 @@
-/* Página de projeto: header vira pílula ao rolar; cor do texto da pílula segue o fundo; mídias ausentes mostram o nome do arquivo. */
+/* Página de projeto: header é pílula desde o topo; cor do texto da pílula segue o fundo; mídias ausentes mostram o nome do arquivo. */
 (function(){
 var hd=document.querySelector(".hd"),hero=document.querySelector(".hero"),ft=document.querySelector(".ft");
 if(/[?&]grid/.test(location.search))document.body.classList.add("gridver");
@@ -23,11 +23,8 @@ function fundo(){ /* pílula sobre o hero ou o rodapé: texto branco; sobre a p�
   var escuro=(hb&&hb.top<y&&hb.bottom>y)||(fb.top<y);
   hd.classList.toggle("claro",pil&&!escuro);
 }
-function rolar(){
-  var p=window.scrollY>4;
-  if(p!==pil){pil=p;hd.classList.toggle("pilula",p)}
-  fundo();
-}
+pil=true;hd.classList.add("pilula");
+function rolar(){fundo()}
 addEventListener("scroll",rolar,{passive:true});addEventListener("resize",rolar);
 
 rolar();
