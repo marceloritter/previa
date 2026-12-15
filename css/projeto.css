@@ -270,3 +270,14 @@ html{scroll-behavior:smooth}
 .fc .tel:has(input:not(:placeholder-shown)) .pais{border-right-color:#212121}
 .fc input:-webkit-autofill,.fc input:-webkit-autofill:hover,.fc input:-webkit-autofill:focus{-webkit-text-fill-color:#212121;-webkit-box-shadow:0 0 0 1000px #fff inset;caret-color:#212121;transition:background-color 9999s}
 .fc .tel input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #fff inset}
+/* campos: em repouso só o nome com asterisco; ao encostar o cursor/dedo (ou ao focar) fica branco, o nome some e entram os dados */
+.fc input:not(.hp):hover,.fc input:not(.hp):focus,.fc textarea:hover,.fc textarea:focus,.fc .tel:hover,.fc .tel:focus-within{background:#fff;color:#212121;border-color:#fff}
+.fc input:hover::placeholder,.fc input:focus::placeholder,.fc textarea:hover::placeholder,.fc textarea:focus::placeholder{color:transparent}
+.fc .tel{cursor:text}
+.fc .tel .tlab,.fc .tel .tlab{display:block!important}
+.fc .tel .pais{display:none}
+.fc .tel input::placeholder{color:transparent}
+.fc .tel:hover .tlab,.fc .tel:focus-within .tlab,.fc .tel:has(input:not(:placeholder-shown)) .tlab{display:none!important}
+.fc .tel:hover .pais,.fc .tel:focus-within .pais,.fc .tel:has(input:not(:placeholder-shown)) .pais{display:flex;margin-left:0;border-right-color:#212121}
+.fc .tel:hover .pv,.fc .tel:focus-within .pv,.fc .tel:hover input,.fc .tel:focus-within input{color:#212121}
+.fc .tel:hover input::placeholder,.fc .tel:focus-within input::placeholder{color:var(--cinza)}

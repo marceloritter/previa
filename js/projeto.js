@@ -50,12 +50,13 @@ document.querySelectorAll(".fc").forEach(function(fm){
   function escolhe(id){
     for(var i=0;i<PS.length;i++)if(PS[i].id===id)pais=PS[i];
     pv.querySelector(".bandeira").innerHTML=pais.svg;pv.querySelector(".cod").textContent=pais.ddi?"+"+pais.ddi:"+";
-    var ex=pais.ex||pais.mask.split("|").pop();tel.placeholder=(window.matchMedia&&matchMedia("(max-width:760px)").matches?"WhatsApp* ":"")+ex;formata();
+    var ex=pais.ex||pais.mask.split("|").pop();tel.placeholder=ex;formata();
   }
   if(tel&&sel&&PS.length){
     sel.innerHTML=PS.map(function(p){return'<option value="'+p.id+'">'+p.nome+(p.ddi?" +"+p.ddi:"")+"</option>"}).join("");
     sel.addEventListener("change",function(){escolhe(sel.value);tel.focus()});
     tel.addEventListener("input",formata);escolhe("BR");
+    fm.querySelector(".tel").addEventListener("click",function(e){if(e.target!==sel)tel.focus()});
   }
   fm.addEventListener("reset",function(){setTimeout(function(){if(sel){sel.value="BR";escolhe("BR")}},0)});
   fm.numeroWhats=function(v){return pais&&pais.ddi?"+"+pais.ddi+" "+v:v};
