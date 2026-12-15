@@ -34,7 +34,7 @@ ul{list-style:none}
 .hd.pilula.claro{color:var(--tx);background:rgba(255,255,255,.55);box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
 
 /* hero */
-.hero{position:relative;width:100%;aspect-ratio:16/9;max-height:810px;background:#969696;overflow:hidden}
+.hero{position:relative;width:100%;max-width:1440px;margin:0 auto;aspect-ratio:16/9;background:#969696;overflow:hidden}
 .hero video,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* conteúdo no grid */
