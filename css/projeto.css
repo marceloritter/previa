@@ -230,15 +230,12 @@ html{scroll-behavior:smooth}
 .rv{opacity:0;transform:translate3d(0,16px,0);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 .card .md img,.card .md video{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.hd nav a,.ft .links a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s cubic-bezier(.2,.8,.2,1)}
 .setas circle{transition:fill .3s}
 .setas path{transition:translate .3s cubic-bezier(.2,.8,.2,1),stroke .3s}
 .fc button{transition:background-color .3s,color .3s,box-shadow .3s}
 @media (hover:hover){
 .card:hover .md{opacity:1}
 .card:hover .md img,.card:hover .md video{transform:scale(1.03)}
-.hd nav a:hover,.ft .links a:hover{background-size:100% 1px}
-.hd nav a:hover,.ft .links a:hover{opacity:1}
 .ft .links a{padding-top:0;padding-bottom:0}
 .setas a:hover{opacity:1}
 .setas a:hover circle{fill:currentColor}
