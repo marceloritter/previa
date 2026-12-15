@@ -126,3 +126,11 @@ ul{list-style:none}
   .mapa{overflow-x:auto;margin:40px 0 64px}.mapa svg{min-width:760px}
 }
 @media (prefers-reduced-motion:reduce){.hd{transition:none}}
+
+/* páginas legais */
+.legal{max-width:784px;margin-top:64px;padding-bottom:96px}
+.legal .atual{color:var(--cinza)}
+.legal h2{font-weight:700;font-size:20px;line-height:24px;margin:40px 0 4px}
+.legal p,.legal li{font-size:14px;line-height:22px;margin-top:10px}
+.legal ul{list-style:disc;padding-left:18px}
+.legal a{text-decoration:underline}
