@@ -296,3 +296,6 @@ html{scroll-behavior:smooth}
 /* com "Reduzir movimento" ligado no aparelho: mantém só o esmaecimento suave (sem escala), em vez de corte seco */
 @media (prefers-reduced-motion:reduce){.hd::after{transform:none}}
 .hd.sem::before,.hd.sem::after{transition:none} /* ao abrir a página não anima */
+
+/* celular/tablet (toque): campos com 16 px — abaixo disso o iPhone dá zoom na página ao tocar no campo (parecia que o campo mudava de tamanho) */
+@media (pointer:coarse),(max-width:760px){.fc input,.fc textarea,.fc .tel,.fc .tel input,.fc .pv{font-size:16px}}
