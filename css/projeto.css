@@ -321,7 +321,7 @@ main>.txt{margin-top:71px}
 main>.txt p{font-size:16px;line-height:20px;max-width:848px}
 main>.txt p+p{margin-top:20px}
 main>.txt+.md{margin-top:73px}
-.setas{gap:48px;padding:76px 0}
+.setas{gap:58.5px;padding:76px 0}
 .setas svg{width:28px;height:28px}
 .setas path{stroke:none!important}
 @media (hover:hover){.setas a:hover path{translate:3px 0!important}} /* a seta anda para o lado em que aponta */
@@ -333,7 +333,6 @@ main>.txt+.md{margin-top:73px}
 @media (min-width:761px){
   .hd nav{gap:28px}
   main>.txt p{grid-column:3/11}
-  .setas{transform:translateX(calc((100% - 11*var(--g))/-24 - var(--g)/2))} /* seta do meio no centro da coluna 6 (layout) */
   .ft .marca{margin-top:71px}
   .fc input,.fc textarea{height:38px;border-radius:19px;padding:0 18px}
   .fc input{margin-top:22px}.fc input:first-of-type{margin-top:30px}
@@ -344,3 +343,13 @@ main>.txt+.md{margin-top:73px}
 @media (min-width:901px){.ft{padding-top:71px;padding-bottom:71px}} /* base dos links alinhada ao pé do botão Enviar; 76 da base dos links ao fim */
 @media (max-width:900px){.ft{padding-top:71px}}
 @media (max-width:760px){.hd nav{font-size:15px}} /* celular: links do header em 15 para não encostar na marca */
+/* ===== Projetos_3.ai (15/12 noite) — home ===== */
+.manifesto{padding:67px 0 0;display:block}
+.manifesto p{max-width:848px;margin:0 auto;text-align:center;font-weight:700;font-size:42px;line-height:50px;letter-spacing:0}
+.lista{grid-template-columns:1fr 1fr;column-gap:var(--g);row-gap:72px;margin-top:66px}
+.card .md,.card.largo .md{aspect-ratio:16/9;border-radius:0}
+.cap{display:block;margin-top:12px;font-size:16px;line-height:20px}
+.cap .nome{display:block;font-weight:700;font-size:16px;line-height:20px;margin:0;color:var(--tx,#212121)}
+.cap .desc{display:block;color:var(--cinza)}
+main>.lista+.setas{padding-top:72px}
+@media (max-width:760px){.manifesto{padding-top:44px}.manifesto p{font-size:28px;line-height:34px;text-align:left}.lista{grid-template-columns:1fr;row-gap:40px;margin-top:44px}}
