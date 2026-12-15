@@ -26,11 +26,10 @@ function fundo(){ /* pílula sobre o hero ou o rodapé: texto branco; sobre a p�
 /* todas as larguras: header preto de 76 px no topo; vira pílula depois de rolar a altura do header */
 var cel=matchMedia("(max-width:760px)");
 function estado(){var p=scrollY>76;if(p!==pil){pil=p;hd.classList.toggle("pilula",p)}}
-hd.style.transition="none";hd.classList.add("sem");pil=hd.classList.contains("pilula");estado();
-requestAnimationFrame(function(){requestAnimationFrame(function(){hd.style.transition="";hd.classList.remove("sem")})});
+hd.style.transition="none";hd.classList.add("sem");pil=hd.classList.contains("pilula");estado();void getComputedStyle(hd,"::after").opacity;
+setTimeout(function(){hd.style.transition="";hd.classList.remove("sem")},60);
 function rolar(){estado();fundo()}
-var rq=0;function rolarRaf(){if(!rq)rq=requestAnimationFrame(function(){rq=0;rolar()})}
-addEventListener("scroll",rolarRaf,{passive:true});addEventListener("resize",rolar);
+addEventListener("scroll",rolar,{passive:true});addEventListener("resize",rolar);
 
 rolar();
 /* formulário do rodapé: envia pelo Web3Forms para o e-mail cadastrado na chave (sem servidor próprio).

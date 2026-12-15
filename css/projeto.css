@@ -284,7 +284,7 @@ html{scroll-behavior:smooth}
 :root{--pp:52px}
 @media (max-width:760px){:root{--pp:20px}}
 .hero{margin-top:76px} /* vídeo/imagem do topo começa abaixo do header (header não fica sobre o vídeo) */
-.hd,.hd.pilula,.hd.pilula.claro{top:0;width:100%;height:76px;padding:0 calc((100% - var(--pw))/2 + var(--pp));border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:color .3s}
+.hd,.hd.pilula,.hd.pilula.claro{top:0;width:100%;max-width:none;height:76px;padding:0 calc((100% - var(--pw))/2 + var(--pp)); /* barra preta estica até o fim da tela em qualquer largura */border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:color .3s}
 /* só opacidade e escala (animação na GPU, suave também no iPhone): a barra some enquanto a pílula encolhe até o lugar */
 .hd::before,.hd::after{content:"";position:absolute;z-index:-1;pointer-events:none;will-change:opacity,transform}
 .hd::before{top:0;right:0;bottom:0;left:0;background:var(--escuro);opacity:1;transition:opacity .6s cubic-bezier(.4,0,.2,1)}
