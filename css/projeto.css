@@ -256,3 +256,6 @@ html{scroll-behavior:smooth}
 /* links em duas linhas: mesmo espaçamento entre todos */
 @container (max-width:575px){.ft .links{justify-content:flex-start}.ft .links .sep{margin:0 12px}}
 .bloco .col .servicos{padding-top:0;margin-top:4px!important;font-size:15px;line-height:20px}
+@media (max-width:900px){.bloco .col{grid-column:1/-1!important}}
+@media (max-width:760px){.servicos{display:block}.servicos li+li::before{content:none}.servicos li+li{margin-top:4px}}
+@media (max-width:900px){.bloco{row-gap:32px}}
