@@ -259,3 +259,4 @@ html{scroll-behavior:smooth}
 @media (max-width:900px){.bloco .col{grid-column:1/-1!important}}
 @media (max-width:760px){.servicos{display:block}.servicos li+li::before{content:none}.servicos li+li{margin-top:4px}}
 @media (max-width:900px){.bloco{display:block}.bloco .col+.col{margin-top:32px}}
+@media (max-width:760px){.ficha{row-gap:calc(var(--esp) - 5px)}}
