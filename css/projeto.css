@@ -67,7 +67,6 @@ ul{list-style:none}
 .ft .ft-txt{margin-top:1.5px;max-width:584px}
 .ft .marca{margin-top:64.4px;width:100%}
 .ft .links{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:8px 0;margin-top:49.7px}
-.ft .links a+a::before{content:"|";display:inline-block;margin:0 10px;opacity:.6;pointer-events:none}
 .ft a:hover{opacity:.7}
 .ft a:focus-visible,.ft button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
 .fc{scroll-margin-top:90px;grid-column:8/13;margin-left:-10px;display:flex;flex-direction:column}
@@ -156,7 +155,6 @@ ul{list-style:none}
   .fc button{width:96px;height:44px;border-radius:22px;margin-top:20px}
   .ft .marca{order:3;margin-top:48px}
   .ft .links{order:4;margin-top:32px;justify-content:flex-start;gap:0 18px}
-  .ft .links a+a::before{display:none}
   .ft .links a{display:inline-block;padding:6px 0}
   .manifesto{padding-top:48px}.manifesto p{grid-column:1/-1;font-size:30px;line-height:30px}
   .lista{grid-template-columns:1fr;row-gap:36px;margin-top:48px}
@@ -174,3 +172,54 @@ ul{list-style:none}
 .legal p,.legal li{font-size:14px;line-height:22px;margin-top:10px}
 .legal ul{list-style:disc;padding-left:18px}
 .legal a{text-decoration:underline}
+
+/* Projetos.ai 15/12 (tarde): espaçamento padrão 76 (quadrados verdes), texto 15/20, links alinhados às hastes dos dois "r" */
+:root{--esp:76px}
+html{scroll-behavior:smooth}
+#contato{scroll-margin-top:0}
+.hd nav{font-size:15px;line-height:17px}
+.hd.pilula,.hd.pilula.claro{color:#fff;background:rgba(33,33,33,.5);box-shadow:none}
+.ficha{padding-top:calc(var(--esp) - 4px)}
+.ficha .esq{display:flex;flex-direction:column}
+.ficha .lab{font-size:15px;line-height:20px}
+.ficha .titulo{line-height:47.5px;margin-top:18px}
+.servicos{margin-top:auto;padding-top:24px;display:flex;flex-wrap:wrap;font-size:12px;line-height:17px;letter-spacing:.01em}
+.servicos li+li::before{content:"|";margin:0 15px}
+.ficha .dir p{font-size:15px;line-height:20px;margin-top:20px}
+.txt{margin-top:calc(var(--esp) - 3px)}.txt p{font-size:15px;line-height:20px}
+.ficha+.md{margin-top:calc(var(--esp) - 1px)}.txt+.md{margin-top:calc(var(--esp) - 4px)}
+.setas{display:flex;justify-content:center;gap:47px;padding:var(--esp) 0}
+.setas a{display:block;color:var(--tx);transition:opacity .2s}.setas a:hover{opacity:.6}.setas svg{display:block}
+.ft{padding:calc(var(--esp) - 3px) var(--m) calc(var(--esp) - 2px)}
+.fc{position:relative}.fc .status{position:absolute;left:0;right:0;top:100%;margin-top:6px}
+.ft .ft-esq{container-type:inline-size}
+.ft .ft-txt{margin-top:0;font-size:15px;line-height:20px}
+.ft .marca{margin-top:calc(var(--esp) - 2px)}
+.ft .links{width:86.69%;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0;margin-top:32px;font-size:15px;line-height:17.5px;color:var(--cinza)}
+.ft .links .sep{margin:0 6px}
+.ft .links .qb,.ft .links .fim{display:none}
+@container (max-width:575px){.ft .links .qb{display:block;flex-basis:100%;height:8px}.ft .links .s3{display:none}.ft .links .fim{display:block;flex:1 0 0}}
+@container (max-width:380px){.ft .links{font-size:13px}.ft .links .sep{margin:0 6px}}
+.fc{margin-left:0}
+.fc h2{font-size:17px;line-height:20px;padding-left:0}
+.fc input,.fc textarea{font-size:15px;line-height:20px;padding:0 12px}
+.fc .tel{padding:0 12px;margin-top:24px}
+.fc input{margin-top:24px}.fc input:first-of-type{margin-top:32px}
+.fc textarea{margin-top:24px;height:72px;padding-top:8px}
+.fc button{margin-top:25px;font-size:15px}
+.fc .pais{margin-left:12px}
+/* tablet e mobile: formulário primeiro, depois texto, marca e links (logo em largura total) */
+@media (max-width:900px){
+  .ft .ft-g{display:flex;flex-direction:column}
+  .fc{order:1;margin:0}
+  .ft .ft-esq{display:flex;flex-direction:column;order:2;margin-top:var(--esp)}
+  .ft .ft-txt{order:1}.ft .marca{order:2;margin-top:calc(var(--esp) - 2px)}.ft .links{order:3;margin-top:32px}
+}
+@media (max-width:760px){
+  .ficha{padding-top:calc(var(--esp) - 4px)}
+  .txt{margin-top:calc(var(--esp) - 4px)}.ficha+.md{margin-top:calc(var(--esp) - 2px)}.txt+.md{margin-top:calc(var(--esp) - 5px)}
+  .servicos{padding-top:20px}
+  .ft{padding:calc(var(--esp) - 3px) var(--m) calc(var(--esp) - 2px)}
+  .ft .links a{padding:4px 0}
+  .fc .tel{margin-top:16px}.fc .pais{margin-left:0}
+}
