@@ -352,4 +352,5 @@ main>.txt+.md{margin-top:73px}
 .cap .nome{display:block;font-weight:700;font-size:16px;line-height:20px;margin:0;color:var(--tx,#212121)}
 .cap .desc{display:block;color:var(--cinza)}
 main>.lista+.setas{padding-top:72px}
-@media (max-width:760px){.manifesto{padding-top:44px}.manifesto p{font-size:28px;line-height:34px;text-align:left}.lista{grid-template-columns:1fr;row-gap:40px;margin-top:44px}}
+@media (max-width:760px){.manifesto{padding-top:44px}.manifesto p{font-size:28px;line-height:34px;text-align:center}.lista{grid-template-columns:1fr;row-gap:40px;margin-top:44px}}
+@media (max-width:760px){.ft .links{justify-content:center;text-align:center}} /* celular: links do rodapé centralizados */
