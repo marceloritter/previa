@@ -23,9 +23,9 @@ function fundo(){ /* pílula sobre o hero ou o rodapé: texto branco; sobre a p�
   var escuro=(hb&&hb.top<y&&hb.bottom>y)||(fb.top<y);
   hd.classList.toggle("claro",pil&&!escuro);
 }
-/* desktop: pílula desde o topo; celular (≤760): header cheio no topo e vira pílula depois de rolar a altura do header */
+/* todas as larguras: header preto de 76 px no topo; vira pílula depois de rolar a altura do header */
 var cel=matchMedia("(max-width:760px)");
-function estado(){var p=!cel.matches||scrollY>76;if(p!==pil){pil=p;hd.classList.toggle("pilula",p)}}
+function estado(){var p=scrollY>76;if(p!==pil){pil=p;hd.classList.toggle("pilula",p)}}
 hd.style.transition="none";hd.classList.add("sem");pil=hd.classList.contains("pilula");estado();
 requestAnimationFrame(function(){requestAnimationFrame(function(){hd.style.transition="";hd.classList.remove("sem")})});
 function rolar(){estado();fundo()}
