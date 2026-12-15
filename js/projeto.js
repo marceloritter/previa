@@ -31,24 +31,41 @@ rolar();
 /* formulário do rodapé: envia pelo Web3Forms para o e-mail cadastrado na chave (sem servidor próprio).
    Sem chave, ou se o serviço falhar/demorar, abre o e-mail da pessoa com a mensagem pronta para DESTINO. */
 var DESTINO="ritterdesigner@gmail.com", CHAVE_WEB3FORMS="d4085b23-c21e-415b-8d48-0167d169ff85";
-function porEmail(d){location.href="mailto:"+DESTINO+"?subject="+encodeURIComponent("Contato pelo site rttr — "+d.get("nome"))+"&body="+encodeURIComponent(d.get("assunto")+"\n\n"+d.get("nome")+"\nWhatsApp: +55 "+d.get("whatsapp")+"\nE-mail: "+d.get("email"))}
+function porEmail(d){location.href="mailto:"+DESTINO+"?subject="+encodeURIComponent("Contato pelo site rttr — "+d.get("nome"))+"&body="+encodeURIComponent(d.get("assunto")+"\n\n"+d.get("nome")+"\nWhatsApp: "+d.get("whatsapp")+"\nE-mail: "+d.get("email"))}
 document.querySelectorAll(".fc").forEach(function(fm){
   var st=fm.querySelector(".status"),bt=fm.querySelector("button");
-  /* máscara do WhatsApp: (DD) 00000-0000; o +55 fica fixo ao lado da bandeira */
-  var tel=fm.querySelector("#fc-whats");
-  if(tel)tel.addEventListener("input",function(){
-    var n=tel.value.replace(/\D/g,"");if(n.indexOf("55")===0&&n.length>11)n=n.slice(2);n=n.slice(0,11);
-    var v=n.length?"("+n.slice(0,2):"";if(n.length>2)v+=") ";
-    if(n.length>2)v+=n.length>10?n.slice(2,7)+(n.length>7?"-"+n.slice(7):""):n.slice(2,6)+(n.length>6?"-"+n.slice(6):"");
-    tel.value=v;tel.setCustomValidity(n.length===0||n.length>=10?"":"Informe DDD + número");
-  });
+  /* WhatsApp: seletor de país (bandeira + DDI) e máscara conforme a numeração de cada país (js/paises.js) */
+  var tel=fm.querySelector("#fc-whats"),sel=fm.querySelector("#fc-pais"),pv=fm.querySelector(".pv"),PS=window.RTTR_PAISES||[],pais=PS[0];
+  function aplica(mask,n){var o="",k=0;for(var i=0;i<mask.length&&k<n.length;i++){var c=mask[i];if(c==="0")o+=n[k++];else o+=c}return o}
+  function formata(){
+    if(!tel||!pais)return;var n=tel.value.replace(/\D/g,"");
+    if(!pais.mask){n=n.slice(0,15);tel.value=n?"+"+n:"";tel.setCustomValidity(!n||n.length>=8?"":"Informe DDI + número");return}
+    var ms=pais.mask.split("|"),cap=ms.map(function(m){return(m.match(/0/g)||[]).length});
+    if(n.indexOf(pais.ddi)===0&&n.length>Math.max.apply(null,cap))n=n.slice(pais.ddi.length);
+    n=n.slice(0,Math.max.apply(null,cap));
+    var m=ms[0];for(var i=0;i<ms.length;i++){m=ms[i];if(n.length<=cap[i])break}
+    tel.value=aplica(m,n).replace(/[^0-9]+$/,"");
+    tel.setCustomValidity(!n||cap.indexOf(n.length)>=0?"":"Número incompleto");
+  }
+  function escolhe(id){
+    for(var i=0;i<PS.length;i++)if(PS[i].id===id)pais=PS[i];
+    pv.querySelector(".bandeira").innerHTML=pais.svg;pv.querySelector(".cod").textContent=pais.ddi?"+"+pais.ddi:"+";
+    var ex=pais.ex||pais.mask.split("|").pop();tel.placeholder=(window.matchMedia&&matchMedia("(max-width:760px)").matches?"WhatsApp* ":"")+ex;formata();
+  }
+  if(tel&&sel&&PS.length){
+    sel.innerHTML=PS.map(function(p){return'<option value="'+p.id+'">'+p.nome+(p.ddi?" +"+p.ddi:"")+"</option>"}).join("");
+    sel.addEventListener("change",function(){escolhe(sel.value);tel.focus()});
+    tel.addEventListener("input",formata);escolhe("BR");
+  }
+  fm.addEventListener("reset",function(){setTimeout(function(){if(sel){sel.value="BR";escolhe("BR")}},0)});
+  fm.numeroWhats=function(v){return pais&&pais.ddi?"+"+pais.ddi+" "+v:v};
   fm.addEventListener("submit",function(e){
     e.preventDefault();
-    if(!fm.checkValidity()){var inv=fm.querySelector(":invalid");st.className="status erro";st.textContent="Preencha todos os campos obrigatórios"+(inv&&inv.type==="email"?" com um e-mail válido.":inv&&inv.id==="fc-whats"?" com DDD + número de celular.":".");if(inv)inv.focus();return}
-    var d=new FormData(fm);if(d.get("_honey"))return;
+    if(!fm.checkValidity()){var inv=fm.querySelector(":invalid");st.className="status erro";st.textContent="Preencha todos os campos obrigatórios"+(inv&&inv.type==="email"?" com um e-mail válido.":inv&&inv.id==="fc-whats"?" com o número de WhatsApp completo.":".");if(inv)inv.focus();return}
+    var d=new FormData(fm);if(d.get("_honey"))return;d.set("whatsapp",fm.numeroWhats(d.get("whatsapp")));
     if(!CHAVE_WEB3FORMS){porEmail(d);st.className="status";st.textContent="Abrimos o seu e-mail com a mensagem pronta. É só enviar.";return}
     var dados={access_key:CHAVE_WEB3FORMS,subject:"Contato pelo site rttr — "+d.get("nome"),from_name:"Site rttr",replyto:d.get("email"),
-      name:d.get("nome"),email:d.get("email"),WhatsApp:"+55 "+d.get("whatsapp"),message:d.get("assunto"),"Página":location.pathname};
+      name:d.get("nome"),email:d.get("email"),WhatsApp:d.get("whatsapp"),message:d.get("assunto"),"Página":location.pathname};
     bt.disabled=true;st.className="status";st.textContent="Enviando…";
     var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},12000);
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(dados),signal:ctl?ctl.signal:undefined})
