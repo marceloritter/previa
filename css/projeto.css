@@ -288,7 +288,7 @@ html{scroll-behavior:smooth}
 /* só opacidade e escala (animação na GPU, suave também no iPhone): a barra some enquanto a pílula encolhe até o lugar */
 .hd::before,.hd::after{content:"";position:absolute;z-index:-1;pointer-events:none;will-change:opacity,transform}
 .hd::before{top:0;right:0;bottom:0;left:0;background:var(--escuro);opacity:1;transition:opacity .6s cubic-bezier(.4,0,.2,1)}
-.hd::after{top:8px;bottom:8px;left:calc((100% - var(--pw))/2);right:calc((100% - var(--pw))/2);border-radius:30px;background:rgba(33,33,33,.5);
+.hd::after{top:8px;bottom:8px;left:calc((100% - var(--pw))/2);right:calc((100% - var(--pw))/2);border-radius:30px;background:rgba(33,33,33,.75);
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
   opacity:0;transform:scale(1.05,1.27);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1)}
 .hd.pilula::before{opacity:0}
@@ -299,3 +299,48 @@ html{scroll-behavior:smooth}
 
 /* celular/tablet (toque): campos com 16 px — abaixo disso o iPhone dá zoom na página ao tocar no campo (parecia que o campo mudava de tamanho) */
 @media (pointer:coarse),(max-width:760px){.fc input,.fc textarea,.fc .tel,.fc .tel input,.fc .pv{font-size:16px}}
+
+/* ===== Projetos_2.ai (15/12 noite) — grid fluido estilo Tátil =====
+   12 colunas, gutter 16, margem 80 (em 1440: coluna 92, conteúdo 1280). O conteúdo cresce com a tela até 1920 e trava (1760 centralizado);
+   vídeo do topo sempre na largura total. Página de projeto: mídias sem raio, textos 16/20, ritmo vertical 76, setas cheias de 28. */
+:root{--m:max(clamp(20px,5.556%,80px),calc(50% - 880px));--pp:40px;
+  --pw:max(460px,calc((100% - 2*var(--m) - 11*var(--g))/12*8 + 7*var(--g)))} /* pílula = 8 colunas (col 3 a 10) */
+@media (max-width:760px){:root{--m:20px;--pp:20px;--pw:calc(100% - 16px)}}
+.hero{max-width:none}
+.ficha~.md,.ficha~.par .md{border-radius:0}
+.ficha~.par .md{aspect-ratio:632/885}
+.hd nav{font-size:16px;line-height:17px}
+.hd nav a{font-weight:400}.hd nav a.cur{font-weight:700}
+.ficha .lab{font-size:16px;line-height:20px}
+.ficha .titulo{margin-top:17px;letter-spacing:0}
+.ficha .servicos{font-size:16px;line-height:20px;letter-spacing:0;column-gap:27px}
+.ficha .servicos li+li::before{content:none}
+.ficha .dir p{font-size:16px;line-height:20px;max-width:632px}
+.ficha+.md{margin-top:73px}
+main>.txt{margin-top:71px}
+main>.txt p{font-size:16px;line-height:20px;max-width:848px}
+main>.txt p+p{margin-top:20px}
+main>.txt+.md{margin-top:73px}
+.setas{gap:48px;padding:76px 0}
+.setas svg{width:28px;height:28px}
+.setas path{stroke:none!important}
+@media (hover:hover){.setas a:hover path{translate:3px 0!important}} /* a seta anda para o lado em que aponta */
+@media (prefers-reduced-motion:reduce){.setas a:hover path{translate:none!important}}
+.ft .ft-txt{font-size:16px;line-height:20px;max-width:632px}
+.ft .links{width:auto;justify-content:flex-start;gap:8px 27px;font-size:16px;line-height:20px;margin-top:46px}
+.fc h2{font-size:22px;line-height:26px}
+.fc input,.fc textarea,.fc .tel,.fc .tel input,.fc .pv{font-size:16px}
+@media (min-width:761px){
+  .hd nav{gap:28px}
+  main>.txt p{grid-column:3/11}
+  .setas{transform:translateX(calc((100% - 11*var(--g))/-24 - var(--g)/2))} /* seta do meio no centro da coluna 6 (layout) */
+  .ft .marca{margin-top:71px}
+  .fc input,.fc textarea{height:38px;border-radius:19px;padding:0 18px}
+  .fc input{margin-top:22px}.fc input:first-of-type{margin-top:30px}
+  .fc .tel{height:38px;border-radius:19px;padding:0 18px;margin-top:22px}
+  .fc textarea{height:86px;border-radius:20px;padding-top:9px;margin-top:22px}
+  .fc button{width:134px;height:38px;border-radius:19px;font-size:16px;margin-top:22px}
+}
+@media (min-width:901px){.ft{padding-top:71px;padding-bottom:71px}} /* base dos links alinhada ao pé do botão Enviar; 76 da base dos links ao fim */
+@media (max-width:900px){.ft{padding-top:71px}}
+@media (max-width:760px){.hd nav{font-size:15px}} /* celular: links do header em 15 para não encostar na marca */
