@@ -31,22 +31,26 @@ function rolar(){
 addEventListener("scroll",rolar,{passive:true});addEventListener("resize",rolar);
 
 rolar();
-/* formulário do rodapé: envia por FormSubmit para o e-mail abaixo (sem servidor próprio) */
-var DESTINO="ritterdesigner@gmail.com";
+/* formulário do rodapé: envia pelo Web3Forms para o e-mail cadastrado na chave (sem servidor próprio).
+   Sem chave, ou se o serviço falhar/demorar, abre o e-mail da pessoa com a mensagem pronta para DESTINO. */
+var DESTINO="ritterdesigner@gmail.com", CHAVE_WEB3FORMS="";
+function porEmail(d){location.href="mailto:"+DESTINO+"?subject="+encodeURIComponent("Contato pelo site rttr — "+d.get("nome"))+"&body="+encodeURIComponent(d.get("assunto")+"\n\n"+d.get("nome")+"\nWhatsApp: "+d.get("whatsapp")+"\nE-mail: "+d.get("email"))}
 document.querySelectorAll(".fc").forEach(function(fm){
   var st=fm.querySelector(".status"),bt=fm.querySelector("button");
   fm.addEventListener("submit",function(e){
     e.preventDefault();
     if(!fm.checkValidity()){var inv=fm.querySelector(":invalid");st.className="status erro";st.textContent="Preencha todos os campos obrigatórios"+(inv&&inv.type==="email"?" com um e-mail válido.":".");if(inv)inv.focus();return}
     var d=new FormData(fm);if(d.get("_honey"))return;
-    var dados={"Nome":d.get("nome"),"WhatsApp":d.get("whatsapp"),"E-mail":d.get("email"),"Assunto":d.get("assunto"),
-      "Página":location.pathname,_subject:"Contato pelo site rttr — "+d.get("nome"),_replyto:d.get("email"),_template:"table",_captcha:"false"};
+    if(!CHAVE_WEB3FORMS){porEmail(d);st.className="status";st.textContent="Abrimos o seu e-mail com a mensagem pronta. É só enviar.";return}
+    var dados={access_key:CHAVE_WEB3FORMS,subject:"Contato pelo site rttr — "+d.get("nome"),from_name:"Site rttr",replyto:d.get("email"),
+      name:d.get("nome"),email:d.get("email"),WhatsApp:d.get("whatsapp"),message:d.get("assunto"),"Página":location.pathname};
     bt.disabled=true;st.className="status";st.textContent="Enviando…";
-    fetch("https://formsubmit.co/ajax/"+DESTINO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(dados)})
-      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=="true")throw new Error(j.message||r.status)})})
+    var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},12000);
+    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(dados),signal:ctl?ctl.signal:undefined})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||!j.success)throw new Error(j.message||r.status)})})
       .then(function(){fm.reset();st.className="status ok";st.textContent="Mensagem enviada. Obrigado! Respondemos em breve."})
-      .catch(function(){st.className="status erro";st.innerHTML='Não foi possível enviar agora. Escreva para <a href="mailto:'+DESTINO+'">'+DESTINO+'</a>.'})
-      .then(function(){bt.disabled=false});
+      .catch(function(){porEmail(d);st.className="status erro";st.innerHTML='Não conseguimos enviar pelo site; abrimos o seu e-mail com a mensagem pronta. Se não abriu, escreva para <a href="mailto:'+DESTINO+'">'+DESTINO+'</a>.'})
+      .then(function(){clearTimeout(tm);bt.disabled=false});
   });
 });
 })();
