@@ -389,6 +389,10 @@ main>.lista+.setas{padding-top:72px}
 /* desktop: base dos links sempre alinhada ao pé do Enviar, mesmo quando a chamada quebra em 2 linhas; texto→marca nunca menos que 71 */
 @media (min-width:1280px){.ft .ft-txt{margin-bottom:71px}.ft .marca{margin-top:auto}}
 /* tablet estreito (coluna < 361): 3 linhas equilibradas — redes / Termos e Condições / Cookies e Privacidade */
-@media (min-width:761px) and (max-width:896px){.ft .links::before{content:"";flex-basis:100%;order:3}.ft .links a:nth-child(n+4){order:4}}
+@media (min-width:761px) and (max-width:896px){.ft .links::before{content:"";flex-basis:100%;order:3}.ft .links a:nth-child(n+5){order:4}}
 /* passo entre linhas dos links = 28 (igual ao celular): a quebra forçada vira uma linha de 8 */
 @media (min-width:761px) and (max-width:1279px){.ft .links{row-gap:0}.ft .links::before,.ft .links::after{height:8px}}
+/* links com quebra (tablet): linhas centralizadas na largura da marca; ordem LinkedIn, Instagram / Privacidade, Cookies / Termos e Condições */
+@media (min-width:761px) and (max-width:1279px){.ft .links{justify-content:center;text-align:center}}
+/* quebra (tablet): sempre 2 linhas — LinkedIn, Instagram, Privacidade / Cookies, Termos e Condições (cabe a partir de 738) */
+@media (min-width:761px) and (max-width:1279px){.ft .links::before{content:none}.ft .links a:nth-child(-n+3){order:0}.ft .links a:nth-child(n+4){order:2}}
