@@ -40,8 +40,9 @@ colunas();addEventListener("resize",colunas);addEventListener("load",colunas);if
 /* legendas das capas numa linha só: quando não cabe, corta na última palavra inteira (sem "…", como no .ai); o texto completo fica no title */
 function legendas(){document.querySelectorAll(".cap .desc").forEach(function(d){
   var t=d.getAttribute("data-txt");if(t===null){t=d.textContent;d.setAttribute("data-txt",t);d.title=t}
-  d.textContent=t;var w=t.split(" ");
-  while(w.length>1&&d.scrollWidth>d.clientWidth+.5){w.pop();d.textContent=w.join(" ").replace(/(\s*,|\s+(e|de|da|do|das|dos|com|para))+$/i,"")}
+  d.textContent=t;var w=t.split(" "),r=document.createRange(),lg=function(){r.selectNodeContents(d);return r.getBoundingClientRect().width},cx=d.clientWidth-2;
+  /* tolera até 1 px a mais (a medida do navegador sai frações maior que a do Illustrator) */
+  while(w.length>1&&lg()>cx+1){w.pop();d.textContent=w.join(" ").replace(/(\s*,|\s+(e|de|da|do|das|dos|com|para))+$/i,"")}
 })}
 legendas();addEventListener("resize",legendas);addEventListener("load",legendas);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(legendas);
 /* celular: menu (ícone de 3 traços) abre os links num cartão abaixo do header */

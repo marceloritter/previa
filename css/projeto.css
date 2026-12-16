@@ -530,3 +530,4 @@ main>.lista+.setas{padding-top:72px}
 }
 @media (min-width:761px) and (max-width:1279px){.lista{margin-top:52.21px}main>.lista+.setas{padding-top:56.08px}.ft{padding-bottom:23.04px!important}}
 @media (max-width:760px){.lista{margin-top:44.48px}main>.lista+.setas{padding-top:45.52px}}
+.cap .desc{text-overflow:clip;padding-right:2px;margin-right:-2px} /* sem "…": o JS corta na última palavra inteira; folga de 2 px para frações de pixel */
