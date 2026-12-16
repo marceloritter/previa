@@ -25,6 +25,35 @@ function fundo(){ /* pílula sobre o hero ou o rodapé: texto branco; sobre a p�
 }
 /* todas as larguras: header preto de 76 px no topo; vira pílula depois de rolar a altura do header */
 var cel=matchMedia("(max-width:760px)");
+/* marca e links: no topo nas margens do grid; na pílula, dentro dela (deslizam só com transform: --dx = recuo da pílula - margem) */
+var sonda=document.createElement("div");sonda.setAttribute("aria-hidden","true");sonda.style.cssText="position:absolute;left:0;top:0;height:0;width:var(--m);visibility:hidden;pointer-events:none";document.body.appendChild(sonda);
+function medeDx(){var pad=parseFloat(getComputedStyle(hd).paddingLeft)||0,m=sonda.getBoundingClientRect().width;hd.style.setProperty("--dx",Math.max(0,pad-m).toFixed(2)+"px")}
+medeDx();addEventListener("resize",medeDx);
+/* texto do projeto em 2 colunas: quando a virada de coluna cai entre dois parágrafos, o navegador reserva o espaço entre eles na altura do bloco (+10).
+   Aqui a altura do bloco vira a da coluna mais alta, para o espaço até a próxima imagem ficar igual ao .ai. */
+function colunas(){document.querySelectorAll("main>.txt").forEach(function(t){
+  t.style.height="";t.style.columnFill="";var r=t.getBoundingClientRect(),b=0;
+  t.querySelectorAll("p").forEach(function(p){[].forEach.call(p.getClientRects(),function(q){b=Math.max(b,q.bottom-r.top)})});
+  if(getComputedStyle(t).columnCount!=="auto"&&b>0&&r.height-b>.5&&r.height-b<=20){t.style.columnFill="auto";t.style.height=Math.ceil(b)+"px"}
+})}
+colunas();addEventListener("resize",colunas);addEventListener("load",colunas);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(colunas);
+/* legendas das capas numa linha só: quando não cabe, corta na última palavra inteira (sem "…", como no .ai); o texto completo fica no title */
+function legendas(){document.querySelectorAll(".cap .desc").forEach(function(d){
+  var t=d.getAttribute("data-txt");if(t===null){t=d.textContent;d.setAttribute("data-txt",t);d.title=t}
+  d.textContent=t;var w=t.split(" ");
+  while(w.length>1&&d.scrollWidth>d.clientWidth+.5){w.pop();d.textContent=w.join(" ").replace(/(\s*,|\s+(e|de|da|do|das|dos|com|para))+$/i,"")}
+})}
+legendas();addEventListener("resize",legendas);addEventListener("load",legendas);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(legendas);
+/* celular: menu (ícone de 3 traços) abre os links num cartão abaixo do header */
+var mb=hd.querySelector(".menu");
+if(mb){
+  var abre=function(ab){hd.classList.toggle("aberto",ab);mb.setAttribute("aria-expanded",ab?"true":"false");mb.setAttribute("aria-label",ab?"Fechar menu":"Abrir menu")};
+  mb.addEventListener("click",function(e){e.stopPropagation();abre(!hd.classList.contains("aberto"))});
+  hd.querySelectorAll("nav a").forEach(function(a){a.addEventListener("click",function(){abre(false)})});
+  document.addEventListener("click",function(e){if(!hd.contains(e.target))abre(false)});
+  addEventListener("keydown",function(e){if(e.key==="Escape"&&hd.classList.contains("aberto")){abre(false);mb.focus()}});
+  var fechaSeLargo=function(){if(!cel.matches)abre(false)};if(cel.addEventListener)cel.addEventListener("change",fechaSeLargo);else if(cel.addListener)cel.addListener(fechaSeLargo);
+}
 function estado(){var p=scrollY>76;if(p!==pil){pil=p;hd.classList.toggle("pilula",p)}}
 hd.style.transition="none";hd.classList.add("sem");pil=hd.classList.contains("pilula");estado();void getComputedStyle(hd,"::after").opacity;
 setTimeout(function(){hd.style.transition="";hd.classList.remove("sem")},60);

@@ -396,3 +396,137 @@ main>.lista+.setas{padding-top:72px}
 @media (min-width:761px) and (max-width:1279px){.ft .links{justify-content:center;text-align:center}}
 /* quebra (tablet): sempre 2 linhas — LinkedIn, Instagram, Privacidade / Cookies, Termos e Condições (cabe a partir de 738) */
 @media (min-width:761px) and (max-width:1279px){.ft .links::before{content:none}.ft .links a:nth-child(-n+3){order:0}.ft .links a:nth-child(n+4){order:2}}
+
+/* ===== rttr_desktop_tablet_celular_AJUSTADO.ai (16/12): header nas margens, menu no celular, rodapé compacto, ritmo do tablet/celular ===== */
+/* header: no topo a marca e os links ficam nas margens do grid; ao virar pílula deslizam (só transform, suave) para dentro dela */
+.hd .marca{width:84.04px} /* 20 de altura */
+.hd nav a.cur{font-weight:400}
+.hd .marca,.hd nav{transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.hd.sem .marca,.hd.sem nav{transition:none}
+@media (min-width:761px){.hd:not(.pilula) .marca{transform:translateX(calc(-1 * var(--dx,0px)))}.hd:not(.pilula) nav{transform:translateX(var(--dx,0px))}}
+.menu{display:none}
+/* rodapé: 24 em cima e embaixo; chamada 22,5; links 14 */
+.ft{padding-top:24px!important;padding-bottom:24px!important}
+.fc h2{font-size:22.5px;line-height:26px}
+.ft .links{font-size:14px}
+.ft .links::before{content:none!important}
+/* home: textos das capas sempre numa linha */
+.cap .desc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lista>.card,.cap{min-width:0} /* o texto numa linha não alarga a coluna */
+.fc .qm{display:none}
+@media (max-width:760px){.fc .qm{display:inline}} /* celular: chamada quebra depois de "Vamos conversar?" */
+
+@media (min-width:1280px){
+  .manifesto p{max-width:none;margin:0 calc((100% - 11*var(--g))/12 + var(--g))} /* colunas 2 a 11 */
+  .ft .links{flex-wrap:wrap;justify-content:flex-start;column-gap:39.25px;row-gap:0;line-height:18px;margin-top:48px}
+  .fc h2{margin-right:-2px} /* a chamada cabe numa linha em 524 */
+}
+@media (min-width:761px){
+  main>.txt{display:block;column-count:2;column-gap:var(--g)} /* texto do projeto em 2 colunas (1–6 e 7–12) */
+  main>.txt p{max-width:none}
+  main>.txt p+p{margin-top:0}main>.txt p:not(:last-child){margin-bottom:20px} /* espaço entre parágrafos some na virada de coluna */
+}
+/* tablet (761–1279) */
+@media (min-width:761px) and (max-width:1279px){
+  .manifesto{padding-top:52px}
+  .manifesto p{max-width:none;margin:0 -7px;font-size:36px;line-height:42px} /* 4 linhas como no .ai */
+  .lista{row-gap:56px;margin-top:52.5px}
+  main>.lista+.setas{padding-top:56px}
+  .setas{gap:48px;padding:60px 0}
+  .ficha{padding-top:56px}
+  .ficha .servicos{display:block}
+  .ficha+.md,main>.txt,main>.txt+.md{margin-top:56px}
+  .ft .ft-esq{display:flex;flex-direction:column;grid-column:1/7;grid-row:1}
+  .ft .ft-txt{margin-bottom:40px}
+  .ft .marca{margin-top:auto}
+  .fc{grid-column:8/13;grid-row:1}
+  .fc input:first-of-type{margin-top:25px}
+  .fc input,.fc .tel,.fc textarea,.fc button{margin-top:12px}
+  .fc button{margin-bottom:3.2px} /* base da 2ª linha dos links alinhada ao pé do Enviar */
+}
+/* links em 2 linhas (tablet e celular): LinkedIn, Instagram, Privacidade, Cookies / Termos e Condições, centralizados */
+@media (max-width:1279px){
+  .ft .links{flex-wrap:wrap;justify-content:center;text-align:center;column-gap:min(26px,calc((100% - 258px) / 3));row-gap:0;line-height:20px;margin-top:36px} /* celular de 360: os 4 links continuam numa linha */
+  .ft .links::after{content:"";flex-basis:100%;height:0;order:1}
+  .ft .links a{order:0;padding:4px 0;margin:-4px 0}
+  .ft .links a:nth-child(-n+4){order:0}
+  .ft .links a:nth-child(5){order:2}
+}
+/* celular */
+@media (max-width:760px){
+  :root{--pp:12px} /* marca e menu nas margens de 20, no topo e na pílula */
+  .hd .marca{width:79px}
+  .hd nav{position:absolute;top:84px;left:8px;right:8px;display:flex;flex-direction:column;gap:0;padding:14px 12px;border-radius:22px;
+    background:rgba(33,33,33,.92);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+    font-size:22.5px;line-height:26px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+  .hd nav a{padding:10px 0}
+  .hd.aberto nav{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
+  .menu{display:block;position:relative;flex:none;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .menu span{position:absolute;left:10px;width:24px;height:2.4px;border-radius:1.2px;background:currentColor;transition:transform .3s cubic-bezier(.4,0,.2,1),opacity .2s}
+  .menu span:nth-child(1){top:16.4px}.menu span:nth-child(2){top:22.5px}.menu span:nth-child(3){top:28.6px}
+  .hd.aberto .menu span:nth-child(1){transform:translateY(6.1px) rotate(45deg)}
+  .hd.aberto .menu span:nth-child(2){opacity:0}
+  .hd.aberto .menu span:nth-child(3){transform:translateY(-6.1px) rotate(-45deg)}
+  .lista{row-gap:45.8px}
+  main>.lista+.setas{padding-top:46px;padding-bottom:50px}
+  .setas{gap:39px;padding:45px 0}
+  .ficha{padding-top:41px;row-gap:37px}
+  .servicos li+li{margin-top:0}
+  .ficha+.md,.txt,main>.txt,.txt+.md,main>.txt+.md{margin-top:41px}
+  .fc h2{text-align:center}
+  .fc input:first-of-type{margin-top:25px}
+  .fc input,.fc textarea{height:38px;border-radius:19px;padding:0 18px}
+  .fc input,.fc .tel,.fc textarea{margin-top:12px}
+  .fc .tel{height:38px;border-radius:19px;padding:0 18px}
+  .fc textarea{height:86px;border-radius:20px;padding-top:9px}
+  .fc button{width:134px;height:38px;border-radius:19px;font-size:16px;margin-top:12px}
+  .ft .ft-esq{margin-top:46.6px}
+  .ft .marca{margin-top:56.5px}
+  .ft .links{margin-top:34px}
+}
+
+.ft-txt .nw{white-space:nowrap} /* "© 2025 - 2027 rttr" não quebra no hífen */
+
+/* ===== revisão fiel ao AJUSTADO.ai (medido elemento a elemento) ===== */
+.manifesto .qm{display:none}
+@media (max-width:760px){.manifesto .qm{display:inline}.manifesto .nm{display:none}} /* celular: quebra depois de "dolor" e termina em "aliquam." */
+@media (min-width:761px){
+  .hd nav a:first-child{margin-right:.77px}
+  .hd nav{margin-right:-.55px}
+}
+@media (min-width:1280px){
+  .hd .marca{width:83.14px;height:20px} /* desktop: 83,14 × 20 como no .ai */
+  .ft .ft-txt{margin-bottom:71.76px}
+  .ft .links{margin-top:48.35px;margin-left:-1.14px;column-gap:39.36px}
+  .ficha{position:relative;left:-1.33px}
+}
+@media (min-width:761px) and (max-width:1279px){
+  .hd nav a:nth-child(2){margin-right:1px}
+  .fc input:first-of-type{margin-top:24px}
+  main>.txt{column-gap:calc(var(--g) - .91px)}
+}
+@media (max-width:1279px){
+  /* espaços entre os links como no .ai (somem proporcionalmente em telas estreitas para caber numa linha) */
+  .ft .links{column-gap:0}
+  .ft .links a:nth-child(2){margin-left:min(27.56px,calc((100% - 254px) * .3501))}
+  .ft .links a:nth-child(3){margin-left:min(27.55px,calc((100% - 254px) * .35))}
+  .ft .links a:nth-child(4){margin-left:min(23.61px,calc((100% - 254px) * .2999))}
+}
+@media (max-width:760px){
+  .fc input:first-of-type{margin-top:24px}
+  .ft .marca{width:calc(100% + 2.08px);max-width:none} /* celular: marca do rodapé 337,08 em 375, como no .ai */
+}
+@media (max-width:1279px){.fc input{padding-top:.7px;padding-bottom:0}.fc .tel .tlab{position:relative;top:.68px}.fc button{padding-top:1.36px;padding-bottom:0}} /* textos dentro dos campos e do Enviar na altura do .ai */
+@media (min-width:761px) and (max-width:1279px){
+  .fc button{margin-bottom:5.23px}
+  .ft .links{margin-top:36.88px}
+  .manifesto{padding-top:52.21px}
+  main>.lista+.setas{padding-top:55.79px}
+}
+@media (max-width:760px){
+  .manifesto{padding-top:43.31px}
+  .ft{padding-bottom:22.56px!important}
+  .ficha+.md{margin-top:40.73px}.txt+.md,main>.txt+.md{margin-top:40.35px}
+}
+@media (min-width:761px) and (max-width:1279px){.lista{margin-top:52.21px}main>.lista+.setas{padding-top:56.08px}.ft{padding-bottom:23.04px!important}}
+@media (max-width:760px){.lista{margin-top:44.48px}main>.lista+.setas{padding-top:45.52px}}
