@@ -540,3 +540,30 @@ main>.txt .tm+.tm{margin-bottom:0}
   main>.txt .td{display:block}
   main>.txt{margin-top:72.06px}main>.txt+.md{margin-top:71.94px} /* .ai: texto 1,06 px mais baixo, imagem seguinte no mesmo lugar */
 }
+/* ===== AJUSTADO_2.ai (16/12): pílula branca a 60 %, marca e textos pretos; pílula com 50 de altura a 13 do topo (raio 25).
+   Desktop: 8 colunas (3–10). Tablet: 10 colunas (2–11). Celular: largura do conteúdo (335) e menu expansível em pílula abaixo. ===== */
+.hd::after{top:13px;bottom:13px;border-radius:25px;background:rgba(255,255,255,.6);transform:scale(1.05,1.52)}
+.hd.pilula,.hd.pilula.claro{color:var(--tx)}
+.hd nav{position:relative;top:-1.19px} /* linha de base dos links 42,31 (igual à pílula do .ai), no topo preto e na pílula */
+@media (min-width:1280px){.hd.pilula nav{transform:translateX(-1.01px)}} /* .ai: na pílula os links ficam 1 px mais à esquerda */
+@media (min-width:761px) and (max-width:1279px){:root{--pw:calc((100% - 2*var(--m) - 11*var(--g))/12*10 + 9*var(--g))}} /* pílula = 10 colunas (2 a 11) */
+@media (max-width:760px){
+  :root{--pw:calc(100% - 39.87px);--pp:24.815px} /* pílula 335,13 × 50 a 20 da borda; marca a 24,75 da pílula */
+  .hd:not(.pilula) .marca{transform:translateX(calc(-1 * var(--dx,0px)))}
+  .hd:not(.pilula) .menu{transform:translateX(var(--dx,0px))}
+  .hd .menu{margin-right:-9.5px;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+  .hd.sem .menu{transition:none}
+  /* ícone: 3 traços no topo preto (centro 39,69, como antes); na pílula centrado nela (38); aberto vira X centrado em 38 */
+  .hd.pilula .menu span{transform:translateY(-1.69px)}
+  .hd.aberto .menu span:nth-child(1){transform:translateY(4.41px) rotate(45deg)}
+  .hd.aberto .menu span:nth-child(3){transform:translateY(-7.79px) rotate(-45deg)}
+  /* menu expansível: pílula de 273,73 × 48 (raio 24) logo abaixo, centralizada; links em 16 na mesma linha */
+  .hd nav{position:absolute;top:76px;left:50%;right:auto;width:273.73px;height:48px;box-sizing:border-box;flex-direction:row;align-items:flex-start;gap:0;
+    padding:14.39px 0 0 24.44px;border-radius:24px;background:var(--escuro);-webkit-backdrop-filter:none;backdrop-filter:none;
+    font-size:16px;line-height:17px;opacity:0;visibility:hidden;transform:translate(-50%,-10px);
+    transition:opacity .3s,transform .3s cubic-bezier(.4,0,.2,1),visibility 0s .3s}
+  .hd.pilula nav{top:63px;background:rgba(255,255,255,.6);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+  .hd.aberto nav{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s,transform .3s cubic-bezier(.4,0,.2,1)}
+  .hd nav a{padding:0;white-space:nowrap}
+  .hd nav a:nth-child(2){margin-left:28.78px}.hd nav a:nth-child(3){margin-left:29.02px}
+}
