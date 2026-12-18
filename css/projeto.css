@@ -584,3 +584,6 @@ main>.txt .tm+.tm{margin-bottom:0}
   .hd.aberto nav{transition:opacity .3s,transform .3s cubic-bezier(.4,0,.2,1),top .65s cubic-bezier(.23,1,.32,1),background-color .5s ease-out}
 }
 .hd.sem::after,.hd.sem .marca,.hd.sem nav,.hd.sem .menu{transition:none}
+/* rodapé (18/12): da linha de base dos links ao fim da página = 36 px em todas as páginas e larguras (antes 28) */
+.ft{padding-bottom:32px!important} /* desktop: linha 18 → 4 abaixo da base + 32 */
+@media (max-width:1279px){.ft{padding-bottom:31px!important}} /* tablet e celular: linha 20 → 5 abaixo da base + 31 */
