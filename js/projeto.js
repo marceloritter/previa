@@ -8,7 +8,7 @@ document.querySelectorAll("[data-nome]").forEach(function(f){
   var m=f.querySelector("video,img");if(!m)return;
   var falha=function(){f.classList.add("vazio")};
   if(m.tagName==="IMG"){m.addEventListener("error",falha);if(m.complete&&!m.naturalWidth)falha()}
-  else{m.addEventListener("error",falha,true);if(m.error||m.networkState===3)falha()}
+  else{m.addEventListener("error",falha,true);if(m.error)falha()}
 });
 /* vídeos só tocam quando aparecem na tela */
 if("IntersectionObserver" in window){
