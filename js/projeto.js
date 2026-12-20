@@ -18,24 +18,44 @@ if("IntersectionObserver" in window){
 
 /* carrossel: setas e arraste com o dedo; em volta contínua (depois da última vem a primeira) */
 [].forEach.call(document.querySelectorAll(".carr"),function(c){
-  var sl=[].slice.call(c.querySelectorAll(".sl")),n=sl.length,i=0,tm=0,bt=c.querySelectorAll(".ant,.prox"),pts=c.querySelector(".pts"),pt=[].slice.call(pts.children),tl=c.querySelector(".tela"),
+  var sl=[].slice.call(c.querySelectorAll(".sl")),n=sl.length,i=0,tm=0,bt=c.querySelectorAll(".ant,.prox"),pts=c.querySelector(".pts"),pt=[].slice.call(pts.querySelectorAll("button")),bar=pts.querySelector(".bar"),tl=c.querySelector(".tela"),
       calmo=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)"),T="transform .65s cubic-bezier(.23,1,.32,1)";
   function viz(d){return sl[(i+d+n)%n]}
   function por(s,x,t){s.style.transition=t?T:"none";s.style.transform=x?"translate3d("+x+"px,0,0)":""}
   function video(s,toca){var v=s.querySelector("video");if(!v)return;if(toca){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
   function fim(){clearTimeout(tm);tm=0;sl.forEach(function(s,k){por(s,0);s.classList.toggle("on",k===i);if(k!==i)video(s)})}
-  function marca(){pt.forEach(function(b,k){if(k===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});pts.classList.toggle("esc",sl[i].getAttribute("data-tom")==="esc")}
+  function barra(p,t){bar.style.transition=t?"":"none";bar.style.transform="translateX("+(Math.max(0,Math.min(n-1,p))*100).toFixed(2)+"%)"}
+  function marca(){barra(i,true);
+    sl.forEach(function(s,k){if(k===i)s.removeAttribute("aria-hidden");else s.setAttribute("aria-hidden","true")});
+    pt.forEach(function(b,k){if(k===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});pts.classList.toggle("esc",sl[i].getAttribute("data-tom")==="esc")}
   function vai(d,dx,alvo){
     if(tm)fim();
     var k=alvo===undefined?(i+d+n)%n:alvo;if(k===i)return;
     var W=c.clientWidth,de=sl[i],pa=sl[k];i=k;marca();
-    sl.forEach(function(s,k){s.classList.toggle("on",s===de||s===pa);if(k===i)s.removeAttribute("aria-hidden");else s.setAttribute("aria-hidden","true")});
+    sl.forEach(function(s,k){s.classList.toggle("on",s===de||s===pa)});
     video(pa,true);
     if(calmo&&calmo.matches){fim();return}
     por(de,dx||0);por(pa,d*W+(dx||0));pa.offsetWidth;por(de,-d*W,true);por(pa,0,true);tm=setTimeout(fim,700);
   }
   bt[0].addEventListener("click",function(){vai(-1)});bt[1].addEventListener("click",function(){vai(1)});
-  pt.forEach(function(b,k){b.addEventListener("click",function(){vai(k>i?1:-1,0,k)})});marca();
+  pt.forEach(function(b,k){b.addEventListener("click",function(){if(!arr)vai(k>i?1:-1,0,k)})});
+  /* slider do celular: arrastar a barra leva as imagens junto e para na mais próxima */
+  var cel=window.matchMedia("(max-width:760px)"),sx=null,so=0,sp=0,arr=false;
+  function em(x){var r=pts.getBoundingClientRect();return (x-r.left)/r.width*n-.5}
+  pts.addEventListener("pointerdown",function(e){if(!cel.matches||!e.isPrimary||e.button>0)return;if(tm)fim();arr=false;sx=e.clientX;so=em(sx)-i;if(Math.abs(so)>.5)so=0});
+  pts.addEventListener("pointermove",function(e){
+    if(sx===null||!e.isPrimary)return;
+    if(!arr){if(Math.abs(e.clientX-sx)<4)return;arr=true;try{pts.setPointerCapture(e.pointerId)}catch(_){}}
+    sp=Math.max(0,Math.min(n-1,em(e.clientX)-so));var a=Math.min(n-2,Math.floor(sp)),W=c.clientWidth;
+    sl.forEach(function(s,k){s.classList.toggle("on",k===a||k===a+1)});por(sl[a],(a-sp)*W);por(sl[a+1],(a+1-sp)*W);barra(sp);
+  });
+  function larga(e){
+    if(sx===null||!e.isPrimary)return;sx=null;if(!arr)return;
+    var a=Math.min(n-2,Math.floor(sp)),W=c.clientWidth;i=Math.round(sp);marca();video(sl[i],true);
+    por(sl[a],(a-i)*W,true);por(sl[a+1],(a+1-i)*W,true);tm=setTimeout(fim,calmo&&calmo.matches?0:700);setTimeout(function(){arr=false},0);
+  }
+  pts.addEventListener("pointerup",larga);pts.addEventListener("pointercancel",larga);
+  marca();
   /* arraste (só toque): na horizontal move o carrossel, na vertical a página rola normalmente */
   var x0=null,t0=0,dx=0,id=null;
   tl.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"||!e.isPrimary)return;if(tm)fim();x0=e.clientX;t0=e.timeStamp;dx=0;id=null});
@@ -43,13 +63,13 @@ if("IntersectionObserver" in window){
     if(x0===null||!e.isPrimary)return;dx=e.clientX-x0;
     if(id===null){if(Math.abs(dx)<6)return;id=e.pointerId;try{tl.setPointerCapture(id)}catch(_){}}
     var W=c.clientWidth,d=dx<0?1:-1,p=viz(d);
-    sl.forEach(function(s,k){s.classList.toggle("on",k===i||s===p)});por(sl[i],dx);por(p,d*W+dx);
+    sl.forEach(function(s,k){s.classList.toggle("on",k===i||s===p)});por(sl[i],dx);por(p,d*W+dx);barra(i-dx/W);
   });
   function solta(e){
     if(x0===null||!e.isPrimary)return;var arr=id!==null,W=c.clientWidth;x0=null;if(!arr)return;
     var d=dx<0?1:-1,v=Math.abs(dx)/Math.max(1,e.timeStamp-t0);
     if(e.type==="pointerup"&&(Math.abs(dx)>W*.2||(v>.35&&Math.abs(dx)>20))){vai(d,dx);return}
-    por(sl[i],0,true);por(viz(d),d*W,true);tm=setTimeout(fim,700);
+    por(sl[i],0,true);por(viz(d),d*W,true);barra(i,true);tm=setTimeout(fim,700);
   }
   tl.addEventListener("pointerup",solta);tl.addEventListener("pointercancel",solta);
 });

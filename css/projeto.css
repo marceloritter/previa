@@ -611,6 +611,18 @@ main>.txt .tm+.tm{margin-bottom:0}
 .pts button::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.45;transition:opacity .3s}
 .pts button[aria-current]::before{opacity:1}
 @media (hover:hover){.pts button:not([aria-current]):hover::before{opacity:.75}}
+.pts .bar{display:none}
+/* celular: slider embaixo da imagem no lugar das bolinhas — trilho de 4 px a 16 da imagem e 16 da próxima mídia; a barra anda com as imagens e pode ser arrastada */
+@media (max-width:760px){
+  .carr{margin-bottom:36px}
+  .pts,.pts.esc{left:0;right:0;top:100%;bottom:auto;height:36px;transform:none;color:var(--tx);touch-action:pan-y}
+  .pts::before,.pts .bar{content:"";display:block;position:absolute;left:0;top:16px;height:4px;border-radius:2px;background:currentColor}
+  .pts::before{width:100%;opacity:.15}
+  .pts .bar{width:calc(100%/var(--n));pointer-events:none;transition:transform .65s cubic-bezier(.23,1,.32,1)}
+  .pts button{position:relative;flex:1;width:auto;height:36px;padding:0}
+  .pts button::before{content:none}
+}
+@media (prefers-reduced-motion:reduce){.pts .bar{transition:none}}
 /* tablet: um parágrafo por coluna (grid) — no Safari o column-count abria uma 3ª coluna fora da tela e a página rolava de lado */
 @media (min-width:761px) and (max-width:1279px){
   main>.txt{display:grid;grid-template-columns:1fr 1fr;column-count:auto;align-items:start}
