@@ -594,16 +594,23 @@ main>.txt .tm+.tm{margin-bottom:0}
 .carr .sl{position:absolute;inset:0;margin:0;overflow:hidden;visibility:hidden;background:var(--ph)}
 .carr .sl.on{visibility:visible}
 .carr img,.carr video{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
-.carr button{position:absolute;z-index:1;top:50%;margin:-14px 0 0;padding:0;border:0;width:28px;height:28px;background:none;color:var(--tx);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.carr button svg{display:block}
-.carr button path{transition:translate .3s cubic-bezier(.2,.8,.2,1)}
-.carr button::after{content:"";position:absolute;inset:-8px} /* área de toque 44 */
-@media (min-width:761px) and (max-width:1279px){.carr button::after{inset:-8px -2px}} /* margem estreita: a área de toque não passa da tela */
+.carr>button{position:absolute;z-index:1;top:50%;margin:-14px 0 0;padding:0;border:0;width:28px;height:28px;background:none;color:var(--tx);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.carr>button svg{display:block}
+.carr>button path{transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+.carr>button::after{content:"";position:absolute;inset:-8px} /* área de toque 44 */
+@media (min-width:761px) and (max-width:1279px){.carr>button::after{inset:-8px -2px}} /* margem estreita: a área de toque não passa da tela */
 .carr .ant{right:calc(100% + min(26px,(100vw - 100%)/4 - 14px))}
 .carr .prox{left:calc(100% + min(26px,(100vw - 100%)/4 - 14px))}
 @media (max-width:760px){.carr .ant{right:auto;left:8px}.carr .prox{left:auto;right:8px}}
-@media (hover:hover){.carr button:hover path{translate:3px 0}}
-@media (prefers-reduced-motion:reduce){.carr button:hover path{translate:none}}
+@media (hover:hover){.carr>button:hover path{translate:3px 0}}
+@media (prefers-reduced-motion:reduce){.carr>button:hover path{translate:none}}
+/* bolinhas (19/12): sobre a imagem, 16 px acima da borda; 8 px com passo de 24 (área de toque 24). Brancas; escuras na imagem clara */
+.pts{position:absolute;z-index:1;left:50%;bottom:8px;display:flex;transform:translateX(-50%);color:#fff;transition:color .3s}
+.pts.esc{color:var(--tx)}
+.pts button{display:block;width:24px;height:24px;margin:0;padding:8px;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pts button::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.45;transition:opacity .3s}
+.pts button[aria-current]::before{opacity:1}
+@media (hover:hover){.pts button:not([aria-current]):hover::before{opacity:.75}}
 /* tablet: um parágrafo por coluna (grid) — no Safari o column-count abria uma 3ª coluna fora da tela e a página rolava de lado */
 @media (min-width:761px) and (max-width:1279px){
   main>.txt{display:grid;grid-template-columns:1fr 1fr;column-count:auto;align-items:start}

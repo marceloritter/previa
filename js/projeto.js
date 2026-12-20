@@ -18,21 +18,24 @@ if("IntersectionObserver" in window){
 
 /* carrossel: setas e arraste com o dedo; em volta contínua (depois da última vem a primeira) */
 [].forEach.call(document.querySelectorAll(".carr"),function(c){
-  var sl=[].slice.call(c.querySelectorAll(".sl")),n=sl.length,i=0,tm=0,bt=c.querySelectorAll("button"),tl=c.querySelector(".tela"),
+  var sl=[].slice.call(c.querySelectorAll(".sl")),n=sl.length,i=0,tm=0,bt=c.querySelectorAll(".ant,.prox"),pts=c.querySelector(".pts"),pt=[].slice.call(pts.children),tl=c.querySelector(".tela"),
       calmo=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)"),T="transform .65s cubic-bezier(.23,1,.32,1)";
   function viz(d){return sl[(i+d+n)%n]}
   function por(s,x,t){s.style.transition=t?T:"none";s.style.transform=x?"translate3d("+x+"px,0,0)":""}
   function video(s,toca){var v=s.querySelector("video");if(!v)return;if(toca){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
   function fim(){clearTimeout(tm);tm=0;sl.forEach(function(s,k){por(s,0);s.classList.toggle("on",k===i);if(k!==i)video(s)})}
-  function vai(d,dx){
+  function marca(){pt.forEach(function(b,k){if(k===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});pts.classList.toggle("esc",sl[i].getAttribute("data-tom")==="esc")}
+  function vai(d,dx,alvo){
     if(tm)fim();
-    var W=c.clientWidth,de=sl[i],pa=viz(d);i=(i+d+n)%n;
+    var k=alvo===undefined?(i+d+n)%n:alvo;if(k===i)return;
+    var W=c.clientWidth,de=sl[i],pa=sl[k];i=k;marca();
     sl.forEach(function(s,k){s.classList.toggle("on",s===de||s===pa);if(k===i)s.removeAttribute("aria-hidden");else s.setAttribute("aria-hidden","true")});
     video(pa,true);
     if(calmo&&calmo.matches){fim();return}
     por(de,dx||0);por(pa,d*W+(dx||0));pa.offsetWidth;por(de,-d*W,true);por(pa,0,true);tm=setTimeout(fim,700);
   }
   bt[0].addEventListener("click",function(){vai(-1)});bt[1].addEventListener("click",function(){vai(1)});
+  pt.forEach(function(b,k){b.addEventListener("click",function(){vai(k>i?1:-1,0,k)})});marca();
   /* arraste (só toque): na horizontal move o carrossel, na vertical a página rola normalmente */
   var x0=null,t0=0,dx=0,id=null;
   tl.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"||!e.isPrimary)return;if(tm)fim();x0=e.clientX;t0=e.timeStamp;dx=0;id=null});
