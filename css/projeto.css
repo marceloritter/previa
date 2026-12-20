@@ -587,3 +587,25 @@ main>.txt .tm+.tm{margin-bottom:0}
 /* rodapé (18/12): da linha de base dos links ao fim da página = 36 px em todas as páginas e larguras (antes 28) */
 .ft{padding-bottom:32px!important} /* desktop: linha 18 → 4 abaixo da base + 32 */
 @media (max-width:1279px){.ft{padding-bottom:31px!important}} /* tablet e celular: linha 20 → 5 abaixo da base + 31 */
+/* carrossel (19/12): mesma moldura das mídias; setas iguais às de cima do rodapé, no meio da altura, nas laterais:
+   na margem da página (tablet/desktop, centralizadas na margem) ou sobre as bordas da imagem (celular) */
+.carr{overflow:visible}
+.carr .tela{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
+.carr .sl{position:absolute;inset:0;margin:0;overflow:hidden;visibility:hidden;background:var(--ph)}
+.carr .sl.on{visibility:visible}
+.carr img,.carr video{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
+.carr button{position:absolute;z-index:1;top:50%;margin:-14px 0 0;padding:0;border:0;width:28px;height:28px;background:none;color:var(--tx);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.carr button svg{display:block}
+.carr button path{transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+.carr button::after{content:"";position:absolute;inset:-8px} /* área de toque 44 */
+@media (min-width:761px) and (max-width:1279px){.carr button::after{inset:-8px -2px}} /* margem estreita: a área de toque não passa da tela */
+.carr .ant{right:calc(100% + min(26px,(100vw - 100%)/4 - 14px))}
+.carr .prox{left:calc(100% + min(26px,(100vw - 100%)/4 - 14px))}
+@media (max-width:760px){.carr .ant{right:auto;left:8px}.carr .prox{left:auto;right:8px}}
+@media (hover:hover){.carr button:hover path{translate:3px 0}}
+@media (prefers-reduced-motion:reduce){.carr button:hover path{translate:none}}
+/* tablet: um parágrafo por coluna (grid) — no Safari o column-count abria uma 3ª coluna fora da tela e a página rolava de lado */
+@media (min-width:761px) and (max-width:1279px){
+  main>.txt{display:grid;grid-template-columns:1fr 1fr;column-count:auto;align-items:start}
+  main>.txt p.tm{grid-column:auto;margin:0}
+}
