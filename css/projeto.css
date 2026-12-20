@@ -587,32 +587,30 @@ main>.txt .tm+.tm{margin-bottom:0}
 /* rodapé (18/12): da linha de base dos links ao fim da página = 36 px em todas as páginas e larguras (antes 28) */
 .ft{padding-bottom:32px!important} /* desktop: linha 18 → 4 abaixo da base + 32 */
 @media (max-width:1279px){.ft{padding-bottom:31px!important}} /* tablet e celular: linha 20 → 5 abaixo da base + 31 */
-/* carrossel (19/12): mesma moldura das mídias. Setas fora do site desde a v37 (SETAS_CARR em gerar_paginas.py), à espera das novas do Marcelo; antes, no meio da altura, nas laterais:
-   na margem da página (tablet/desktop, centralizadas na margem) ou sobre as bordas da imagem (celular) */
-.carr{overflow:visible}
-.carr .tela{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
+/* carrossel (v38, rttr_desktop_tablet_celular_setas.ai): setas finas sobre a imagem, no meio da altura, e linha preta com barra laranja colada na base.
+   Medidas do .ai: celular (375) seta 11,43 × 20,46 a 5 da borda e linha de 2,4; desktop (1440) seta 22,61 × 40,46 a 20 da borda e linha de 4,75; entre um e outro, proporcional à largura da tela.
+   Imagem + linha ocupam a moldura do .ai, então a página não muda de altura */
+.carr{overflow:visible;background:none;
+  --sw:clamp(11.43px,11.43px + (100vw - 375px)*.0105,22.61px);--sh:clamp(20.46px,20.46px + (100vw - 375px)*.01878,40.46px);
+  --sb:clamp(5px,5px + (100vw - 375px)*.01408,20px);--lh:clamp(2.4px,2.4px + (100vw - 375px)*.002207,4.75px)}
+.carr .tela{position:absolute;inset:0 0 var(--lh);overflow:hidden;touch-action:pan-y}
 .carr .sl{position:absolute;inset:0;margin:0;overflow:hidden;visibility:hidden;background:var(--ph)}
 .carr .sl.on{visibility:visible}
 .carr img,.carr video{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
-.carr>button{position:absolute;z-index:1;top:50%;margin:-14px 0 0;padding:0;border:0;width:28px;height:28px;background:none;color:var(--tx);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.carr>button svg{display:block}
+/* setas: #212121 a 50% em todas as imagens, como no .ai (pedido do Marcelo: não alterar). Área de toque de 44 ou mais */
+.carr>button{position:absolute;z-index:1;top:calc(50% - var(--lh)/2);transform:translateY(-50%);display:flex;align-items:center;box-sizing:border-box;width:calc(var(--sw) + var(--sb)*2);min-width:44px;height:calc(var(--sh)*2);min-height:44px;margin:0;padding:0 var(--sb);border:0;background:none;color:rgba(33,33,33,.5);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.carr .ant{left:0}
+.carr .prox{right:0;justify-content:flex-end}
+.carr>button svg{display:block;flex:none;width:var(--sw);height:var(--sh);overflow:visible}
 .carr>button path{transition:translate .3s cubic-bezier(.2,.8,.2,1)}
-.carr>button::after{content:"";position:absolute;inset:-8px} /* área de toque 44 */
-@media (min-width:761px) and (max-width:1279px){.carr>button::after{inset:-8px -2px}} /* margem estreita: a área de toque não passa da tela */
-.carr .ant{right:calc(100% + min(26px,(100vw - 100%)/4 - 14px))}
-.carr .prox{left:calc(100% + min(26px,(100vw - 100%)/4 - 14px))}
-@media (max-width:760px){.carr .ant{right:auto;left:8px}.carr .prox{left:auto;right:8px}}
-@media (hover:hover){.carr>button:hover path{translate:3px 0}}
-@media (prefers-reduced-motion:reduce){.carr>button:hover path{translate:none}}
-/* slider (v37, todas as larguras): colado na base da imagem, sem setas nem bolinhas. Imagem + slider de 4 px ocupam a moldura do .ai, então a página não muda de altura.
-   A barra anda com as imagens e pode ser arrastada (dedo ou mouse); a área de toque passa 20 px para cima do trilho e 8 para baixo (não chega na próxima mídia) */
-.carr{background:none}
-.carr .tela{bottom:4px}
-.pts{position:absolute;z-index:1;left:0;right:0;bottom:-8px;height:32px;display:flex;color:var(--tx);touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.pts::before,.pts .bar{content:"";display:block;position:absolute;left:0;top:20px;height:4px;background:currentColor;pointer-events:none}
-.pts::before{width:100%;opacity:.15}
-.pts .bar{width:calc(100%/var(--n));transition:transform .65s cubic-bezier(.23,1,.32,1)}
-.pts button{position:relative;flex:1;height:32px;margin:0;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.carr .ant:hover path{translate:-3px 0}.carr .prox:hover path{translate:3px 0}}
+@media (prefers-reduced-motion:reduce){.carr>button:hover path{translate:none!important}}
+/* linha: a barra anda com as imagens e pode ser arrastada (dedo ou mouse); a área de toque passa 20 px para cima e 8 para baixo (não chega na próxima mídia) */
+.pts{position:absolute;z-index:1;left:0;right:0;bottom:-8px;height:calc(28px + var(--lh));display:flex;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.pts::before,.pts .bar{content:"";display:block;position:absolute;left:0;bottom:8px;height:var(--lh);background:var(--tx);pointer-events:none}
+.pts::before{width:100%}
+.pts .bar{width:calc(100%/var(--n));background:#FF6400;border-radius:calc(var(--lh)/2);transition:transform .65s cubic-bezier(.23,1,.32,1)}
+.pts button{position:relative;flex:1;height:100%;margin:0;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){.pts .bar{transition:none}}
 /* tablet: um parágrafo por coluna (grid) — no Safari o column-count abria uma 3ª coluna fora da tela e a página rolava de lado */
 @media (min-width:761px) and (max-width:1279px){

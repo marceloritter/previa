@@ -16,7 +16,7 @@ if("IntersectionObserver" in window){
   document.querySelectorAll("video").forEach(function(v){io.observe(v)});
 }
 
-/* carrossel: slider na base e arraste com o dedo (setas só se existirem na página); em volta contínua (depois da última vem a primeira) */
+/* carrossel: setas, linha na base e arraste com o dedo; em volta contínua (depois da última vem a primeira) */
 [].forEach.call(document.querySelectorAll(".carr"),function(c){
   var sl=[].slice.call(c.querySelectorAll(".sl")),n=sl.length,i=0,tm=0,bt=c.querySelectorAll(".ant,.prox"),pts=c.querySelector(".pts"),pt=[].slice.call(pts.querySelectorAll("button")),bar=pts.querySelector(".bar"),tl=c.querySelector(".tela"),
       calmo=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)"),T="transform .65s cubic-bezier(.23,1,.32,1)";
@@ -27,7 +27,7 @@ if("IntersectionObserver" in window){
   function barra(p,t){bar.style.transition=t?"":"none";bar.style.transform="translateX("+(Math.max(0,Math.min(n-1,p))*100).toFixed(2)+"%)"}
   function marca(){barra(i,true);
     sl.forEach(function(s,k){if(k===i)s.removeAttribute("aria-hidden");else s.setAttribute("aria-hidden","true")});
-    pt.forEach(function(b,k){if(k===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")})}
+    pt.forEach(function(b,k){if(k===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});}
   function vai(d,dx,alvo){
     if(tm)fim();
     var k=alvo===undefined?(i+d+n)%n:alvo;if(k===i)return;
