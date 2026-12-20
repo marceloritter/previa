@@ -27,7 +27,7 @@ if("IntersectionObserver" in window){
   function barra(p,t){bar.style.transition=t?"":"none";bar.style.transform="translateX("+(Math.max(0,Math.min(n-1,p))*100).toFixed(2)+"%)"}
   function marca(){barra(i,true);
     sl.forEach(function(s,k){if(k===i)s.removeAttribute("aria-hidden");else s.setAttribute("aria-hidden","true")});
-    pt.forEach(function(b,k){if(k===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});}
+    pt.forEach(function(b,k){if(k===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});c.classList.toggle("claro",sl[i].getAttribute("data-tom")==="claro")}
   function vai(d,dx,alvo){
     if(tm)fim();
     var k=alvo===undefined?(i+d+n)%n:alvo;if(k===i)return;

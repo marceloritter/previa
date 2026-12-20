@@ -597,8 +597,9 @@ main>.txt .tm+.tm{margin-bottom:0}
 .carr .sl{position:absolute;inset:0;margin:0;overflow:hidden;visibility:hidden;background:var(--ph)}
 .carr .sl.on{visibility:visible}
 .carr img,.carr video{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
-/* setas: #212121 a 50% em todas as imagens, como no .ai (pedido do Marcelo: não alterar). Área de toque de 44 ou mais */
-.carr>button{position:absolute;z-index:1;top:calc(50% - var(--lh)/2);transform:translateY(-50%);display:flex;align-items:center;box-sizing:border-box;width:calc(var(--sw) + var(--sb)*2);min-width:44px;height:calc(var(--sh)*2);min-height:44px;margin:0;padding:0 var(--sb);border:0;background:none;color:rgba(33,33,33,.5);cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* setas: #212121 a 50%, como no .ai; brancas a 100% nas imagens escuras (data-tom="claro", aprovado pelo Marcelo em 19/12). Área de toque de 44 ou mais */
+.carr>button{position:absolute;z-index:1;top:calc(50% - var(--lh)/2);transform:translateY(-50%);display:flex;align-items:center;box-sizing:border-box;width:calc(var(--sw) + var(--sb)*2);min-width:44px;height:calc(var(--sh)*2);min-height:44px;margin:0;padding:0 var(--sb);border:0;background:none;color:rgba(33,33,33,.5);cursor:pointer;transition:color .3s;-webkit-tap-highlight-color:transparent}
+.carr.claro>button{color:#fff}
 .carr .ant{left:0}
 .carr .prox{right:0;justify-content:flex-end}
 .carr>button svg{display:block;flex:none;width:var(--sw);height:var(--sh);overflow:visible}
