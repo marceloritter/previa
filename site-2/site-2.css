@@ -107,3 +107,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #212121!important;outline
 .hero,.md,.card .md,.card.largo .md,.ficha~.md,.ficha~.par .md{border:0}
 .hero::before,.md::before{border-radius:inherit;box-shadow:inset 3px 3px 8px rgba(60,66,80,.38)}
 .cap{padding-left:0}
+
+/* v48: tudo desce um pouco para a luz da primeira mídia caber inteira abaixo do header (a luz sobe 32 px no desktop/tablet e 20 no celular).
+   O respiro acompanha a largura da tela: 24 no celular, 34 no tablet, 44 no desktop. As páginas sem mídia descem o mesmo tanto */
+:root{--resp:clamp(24px,calc(14px + 2.6vw),44px)}
+.hero{margin-top:calc(76px + var(--resp))}
+.topo{padding-top:calc(136px + var(--resp))}
+@media (max-width:760px){.topo{padding-top:calc(112px + var(--resp))}}
