@@ -114,3 +114,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #212121!important;outline
 .hero{margin-top:calc(76px + var(--resp))}
 .topo{padding-top:calc(136px + var(--resp))}
 @media (max-width:760px){.topo{padding-top:calc(112px + var(--resp))}}
+
+/* v49: borda escolhida (versão A): aro de 6 px (4 no celular), só a sombra sobre a mídia, sem luz */
+:root{--mold:6px}
+@media (max-width:760px){:root{--mold:4px}}
+.hero,.md,.card .md,.card.largo .md,.ficha~.md,.ficha~.par .md{border:var(--mold) solid var(--nb)}
+.hero::before,.md::before{border-radius:calc(var(--raio) - var(--mold))}
+.cap{padding-left:var(--mold)}
