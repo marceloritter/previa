@@ -1,4 +1,4 @@
-/* Opção "neumorphism" — carregada depois de css/projeto.css, só nas páginas da pasta neumorphism/.
+/* Opção "neumorphism" — carregada depois de css/projeto.css, só nas páginas da pasta site-2/.
    Uma superfície só; o relevo vem de duas sombras (luz em cima à esquerda, sombra embaixo à direita). Alto = clicável ou moldura; baixo = campo, imagem ou rótulo. */
 :root{
   --nb:#E8EAEE;--nl:#FFFFFF;--nd:#C3C7D0;
