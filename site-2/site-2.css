@@ -58,7 +58,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #212121!important;outline
   background:var(--nb);color:var(--tx);border-color:transparent;box-shadow:var(--baixo);transition:box-shadow .2s}
 .fc .tel input,.fc .tel input:not(.hp):hover,.fc .tel input:not(.hp):focus,.fc .tel input:not(.hp):not(:placeholder-shown){background:transparent;box-shadow:none}
 .fc.fc.fc input:not(.hp):focus,.fc.fc.fc textarea:focus,.fc.fc.fc .tel:focus-within{box-shadow:var(--baixo),0 0 0 2px #212121}
-.fc.fc.fc input:user-invalid,.fc.fc.fc textarea:user-invalid,.fc.fc.fc .tel:has(input:user-invalid){box-shadow:var(--baixo),0 0 0 2px #B3261E}
+.fc.fc.fc input:user-invalid,.fc.fc.fc textarea:user-invalid,.fc.fc.fc .tel:has(input:user-invalid){box-shadow:var(--baixo);border-color:#B3261E}
 .fc.fc.fc .tel input:not(.hp):focus,.fc.fc.fc .tel input:user-invalid{box-shadow:none}
 .fc .pv{color:var(--tx)}
 .fc input:-webkit-autofill,.fc input:-webkit-autofill:hover,.fc input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px var(--nb) inset}
@@ -121,3 +121,4 @@ a:focus-visible,button:focus-visible{outline:2px solid #212121!important;outline
 .hero,.md,.card .md,.card.largo .md,.ficha~.md,.ficha~.par .md{border:var(--mold) solid var(--nb)}
 .hero::before,.md::before{border-radius:calc(var(--raio) - var(--mold))}
 .cap{padding-left:var(--mold)}
+.fc.fc.fc .tel input:user-invalid{border:0} /* v52: erro = só o fio fino da borda, sem anel */

@@ -618,3 +618,11 @@ main>.txt .tm+.tm{margin-bottom:0}
   main>.txt{display:grid;grid-template-columns:1fr 1fr;column-count:auto;align-items:start}
   main>.txt p.tm{grid-column:auto;margin:0}
 }
+
+/* v52, rodapé acima de 1440: o vão entre marca e formulário fica parado em 124 (o mesmo de 1440). A marca cresce e o texto acima dela perde linhas; o formulário cresce menos (524 → 620) e encosta na margem direita; o campo Assunto estica para o Enviar fechar na base dos links */
+@media (min-width:1441px){
+  .ft .ft-g{grid-template-columns:minmax(0,1fr) calc(524px + (100% - 1280px)*.2);column-gap:124px}
+  .ft .ft-esq{grid-column:1;max-width:none}
+  .fc{grid-column:2;max-width:none}
+  .fc textarea{flex:1 0 86px}
+}

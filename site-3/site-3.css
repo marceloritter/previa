@@ -58,7 +58,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #212121!important;outline
   background:var(--nb);color:var(--tx);border-color:transparent;box-shadow:var(--baixo);transition:box-shadow .2s}
 .fc .tel input,.fc .tel input:not(.hp):hover,.fc .tel input:not(.hp):focus,.fc .tel input:not(.hp):not(:placeholder-shown){background:transparent;box-shadow:none}
 .fc.fc.fc input:not(.hp):focus,.fc.fc.fc textarea:focus,.fc.fc.fc .tel:focus-within{box-shadow:var(--baixo),0 0 0 2px #212121}
-.fc.fc.fc input:user-invalid,.fc.fc.fc textarea:user-invalid,.fc.fc.fc .tel:has(input:user-invalid){box-shadow:var(--baixo),0 0 0 2px #B3261E}
+.fc.fc.fc input:user-invalid,.fc.fc.fc textarea:user-invalid,.fc.fc.fc .tel:has(input:user-invalid){box-shadow:var(--baixo);border-color:#B3261E}
 .fc.fc.fc .tel input:not(.hp):focus,.fc.fc.fc .tel input:user-invalid{box-shadow:none}
 .fc .pv{color:var(--tx)}
 .fc input:-webkit-autofill,.fc input:-webkit-autofill:hover,.fc input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px var(--nb) inset}
@@ -145,7 +145,7 @@ a:focus-visible,button:focus-visible{outline-color:#fff!important}
 .fc.fc.fc .tel .tlab{color:var(--cinza)}
 .fc.fc.fc .tel .pais{border-right-color:var(--cinza)}
 .fc.fc.fc input:not(.hp):focus,.fc.fc.fc textarea:focus,.fc.fc.fc .tel:focus-within{box-shadow:var(--baixo),0 0 0 2px #F2F2F2}
-.fc.fc.fc input:user-invalid,.fc.fc.fc textarea:user-invalid,.fc.fc.fc .tel:has(input:user-invalid){box-shadow:var(--baixo),0 0 0 2px #FF8A65}
+.fc.fc.fc input:user-invalid,.fc.fc.fc textarea:user-invalid,.fc.fc.fc .tel:has(input:user-invalid){box-shadow:var(--baixo);border-color:#FF8A65}
 .fc.fc.fc .tel input:not(.hp):focus,.fc.fc.fc .tel input:user-invalid{box-shadow:none}
 .fc.fc.fc input:-webkit-autofill,.fc.fc.fc input:-webkit-autofill:hover,.fc.fc.fc input:-webkit-autofill:focus{-webkit-text-fill-color:#F2F2F2;caret-color:#F2F2F2;-webkit-box-shadow:0 0 0 1000px var(--nb) inset}
 .fc.fc.fc button{color:#212121}
@@ -154,3 +154,4 @@ a:focus-visible,button:focus-visible{outline-color:#fff!important}
 .mapa rect[fill="#212121"],.mapa a:hover rect[fill="#212121"]{fill:#F2F2F2}
 .mapa text[fill="#fff"]{fill:#212121}
 .mapa text[fill="#212121"]{fill:#F2F2F2}
+.fc.fc.fc .tel input:user-invalid{border:0} /* v52: erro = só o fio fino da borda, sem anel */
