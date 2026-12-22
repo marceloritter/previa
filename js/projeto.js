@@ -10,11 +10,29 @@ document.querySelectorAll("[data-nome]").forEach(function(f){
   if(m.tagName==="IMG"){m.addEventListener("error",falha);if(m.complete&&!m.naturalWidth)falha()}
   else{m.addEventListener("error",falha,true);if(m.error)falha()}
 });
-/* vídeos só tocam quando aparecem na tela */
-if("IntersectionObserver" in window){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting&&!v.closest(".sl:not(.on)")){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.15});
-  document.querySelectorAll("video").forEach(function(v){io.observe(v)});
-}
+/* vídeos: tocam uma vez quando aparecem (metade da mídia, ou mídia ocupando metade da tela); fora da tela pausam e depois continuam.
+   No fim param no último quadro e mostram o play para ver de novo; o play também aparece se o aparelho bloquear o início automático. */
+[].forEach.call(document.querySelectorAll("video"),function(v){
+  var cx=v.closest(".md,.hero")||v.parentNode,bt=null,fim=false;
+  function mostra(){
+    if(!bt){
+      bt=document.createElement("button");bt.type="button";bt.className="ver";
+      bt.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5v17L21 12z"/></svg>';
+      bt.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();if(fim){fim=false;v.currentTime=0}toca()});
+      cx.appendChild(bt);bt.offsetWidth;
+    }
+    bt.setAttribute("aria-label",fim?"Ver o vídeo de novo":"Ver o vídeo");bt.classList.add("on");
+  }
+  function toca(){var p=v.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==="NotAllowedError")mostra()})}
+  v.addEventListener("playing",function(){if(bt)bt.classList.remove("on")});
+  v.addEventListener("ended",function(){fim=true;mostra()});
+  if(!("IntersectionObserver" in window)){mostra();return}
+  new IntersectionObserver(function(es){
+    var e=es[es.length-1],r=e.intersectionRatio,meia=r>=.5||e.intersectionRect.height>=innerHeight*.5;
+    if(r<.15){if(!v.paused)v.pause()}
+    else if(meia&&!fim&&v.paused&&!v.closest(".sl:not(.on)"))toca();
+  },{threshold:[0,.15,.25,.35,.5,.65]}).observe(v);
+});
 
 /* carrossel: setas, linha na base e arraste com o dedo; em volta contínua (depois da última vem a primeira) */
 [].forEach.call(document.querySelectorAll(".carr"),function(c){
