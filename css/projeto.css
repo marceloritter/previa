@@ -628,7 +628,7 @@ main>.txt .tm+.tm{margin-bottom:0}
 }
 
 /* v54, links do rodapé. Fora do celular: vão do pé do primeiro r até o pé do último r (86,69 % da marca); em uma linha quando cabem, em duas (LinkedIn, Instagram, Cookies / Privacidade, Termos) quando a marca é menor.
-   Celular: LinkedIn, Instagram e Cookies de ponta a ponta da marca; embaixo, Privacidade e Termos no centro da marca, com o mesmo vão da linha de cima (175,3 = soma dos três textos). −1,1 e +1,7 tiram a folga lateral das letras */
+   Celular (v55): as mesmas duas linhas, também de base a base dos r. −1,1 e +1,7 tiram a folga lateral das letras */
 .ft .ft-g .links{justify-content:space-between;text-align:left;column-gap:0;margin-left:-1.1px;margin-right:0;width:calc(86.69% + 1.7px)}
 .ft .ft-g .links a,.ft .ft-g .links a:nth-child(n){order:0;margin-left:0;margin-right:0;white-space:nowrap}
 .ft .ft-g .links::after{content:none}
@@ -637,7 +637,5 @@ main>.txt .tm+.tm{margin-bottom:0}
   .ft .ft-g .links a:nth-child(3),.ft .ft-g .links a:nth-child(5){order:2}
 }
 @media (max-width:760px){
-  .ft .ft-g .links{width:calc(100% + 3.7px)} /* no celular a marca tem 2 px a mais que a coluna */
-  .ft .ft-g .links a:nth-child(3){margin-left:auto}
-  .ft .ft-g .links a:nth-child(5){margin-left:calc((100% - 175.3px)/2);margin-right:auto}
+  .ft .ft-g .links{width:calc((100% + 2.08px)*.8669 + 1.7px)} /* no celular a marca tem 2,08 px a mais que a coluna */
 }
