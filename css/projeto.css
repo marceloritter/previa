@@ -89,7 +89,7 @@ ul{list-style:none}
 .fc .bandeira{display:block;border-radius:2px;flex:none}
 .fc .tel input{flex:1;min-width:0;margin:0!important;border:0;height:100%;padding:0;border-radius:0}
 .fc .hp{display:none}
-.fc button{align-self:center;margin-top:12.1px;width:96px;height:36px;border:0;border-radius:18px;background:#FF6400;color:#212121;font:700 12px/16px Inter,system-ui,sans-serif;cursor:pointer;transition:opacity .2s}
+.fc button{align-self:center;margin-top:12.1px;width:96px;height:36px;border:0;border-radius:18px;background:#FF6F52;color:#212121;font:700 12px/16px Inter,system-ui,sans-serif;cursor:pointer;transition:opacity .2s}
 .fc button:hover{opacity:.85}.fc button:disabled{opacity:.5;cursor:wait}
 .fc .status{min-height:16px;margin-top:8px;text-align:center;color:var(--cinza)}
 .fc .status.ok{color:#fff}.fc .status.erro{color:#ff8a65}
@@ -243,7 +243,7 @@ html{scroll-behavior:smooth}
 .setas a:nth-child(1):hover path{translate:-3px 0}
 .setas a:nth-child(2):hover path{translate:0 -3px}
 .setas a:nth-child(3):hover path{translate:3px 0}
-.fc button:hover{opacity:1;background:transparent;color:#FF6400;box-shadow:inset 0 0 0 2px #FF6400}
+.fc button:hover{opacity:1;background:transparent;color:#FF6F52;box-shadow:inset 0 0 0 2px #FF6F52}
 }
 @media (prefers-reduced-motion:reduce){
 .rv{opacity:1;transform:none;transition:none}
@@ -610,7 +610,7 @@ main>.txt .tm+.tm{margin-bottom:0}
 .pts{position:absolute;z-index:1;left:0;right:0;bottom:-8px;height:calc(28px + var(--lh));display:flex;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .pts::before,.pts .bar{content:"";display:block;position:absolute;left:0;bottom:8px;height:var(--lh);background:var(--tx);pointer-events:none}
 .pts::before{width:100%}
-.pts .bar{width:calc(100%/var(--n));background:#FF6400;border-radius:calc(var(--lh)/2);transition:transform .65s cubic-bezier(.23,1,.32,1)}
+.pts .bar{width:calc(100%/var(--n));background:#FF6F52;border-radius:calc(var(--lh)/2);transition:transform .65s cubic-bezier(.23,1,.32,1)}
 .pts button{position:relative;flex:1;height:100%;margin:0;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){.pts .bar{transition:none}}
 /* tablet: um parágrafo por coluna (grid) — no Safari o column-count abria uma 3ª coluna fora da tela e a página rolava de lado */

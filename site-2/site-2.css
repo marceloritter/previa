@@ -11,7 +11,7 @@
 }
 @media (max-width:760px){:root{--raio:22px;--mold:8px;--vao:28px;--alto:-6px -6px 14px var(--nl),6px 6px 14px var(--nd)}}
 body{background:var(--nb)}
-::selection{background:#FF6400;color:#212121}
+::selection{background:#FF6F52;color:#212121}
 
 /* header: no topo é a própria superfície; ao rolar, a pílula sobe */
 .hd,.hd.pilula,.hd.pilula.claro{color:var(--tx)}
@@ -47,7 +47,7 @@ body{background:var(--nb)}
 .setas circle,.setas a:hover circle{fill:transparent}
 .setas path{fill:currentColor}
 .setas a:active{box-shadow:var(--baixo-p)}
-@media (hover:hover){.setas a:hover{color:#C24A00}}
+@media (hover:hover){.setas a:hover{color:#B83E24}}
 a:focus-visible,button:focus-visible{outline:2px solid #212121!important;outline-offset:4px}
 
 /* rodapé: painel alto que nasce da mesma superfície */
@@ -63,8 +63,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #212121!important;outline
 .fc .pv{color:var(--tx)}
 .fc input:-webkit-autofill,.fc input:-webkit-autofill:hover,.fc input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px var(--nb) inset}
 .fc button{color:#212121;box-shadow:var(--alto-p),inset 1px 1px 1px rgba(255,255,255,.45);transition:box-shadow .25s}
-@media (hover:hover){.fc button:hover{background:#FF6400;color:#212121;box-shadow:-3px -3px 7px var(--nl),3px 3px 7px var(--nd),inset 1px 1px 1px rgba(255,255,255,.45)}}
-.fc button:active{box-shadow:inset 3px 3px 7px rgba(140,50,0,.6),inset -3px -3px 7px rgba(255,170,110,.7)!important}
+@media (hover:hover){.fc button:hover{background:#FF6F52;color:#212121;box-shadow:-3px -3px 7px var(--nl),3px 3px 7px var(--nd),inset 1px 1px 1px rgba(255,255,255,.45)}}
+.fc button:active{box-shadow:inset 3px 3px 7px rgba(150,45,25,.6),inset -3px -3px 7px rgba(255,180,160,.7)!important}
 .fc .status.ok{color:var(--tx)}.fc .status.erro{color:#B3261E}
 
 /* mapa do site */
